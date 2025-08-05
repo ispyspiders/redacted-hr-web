@@ -1,0 +1,33 @@
+// NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md
+.m-language-switch {
+    margin-top: 20px;
+    margin-right: 20px;
+    width: 60px;
+    height: $navbar-height - 40px;
+    border-radius: 4px !important;
+    background-color: lighten($light-grey, 10) !important;
+
+    @media #{$small-and-down} {
+        /*REDACTED*/
+    }
+
+    .caret {
+        /*REDACTED*/
+    }
+
+    .dropdown-content li > span {
+        /*REDACTED*/
+    }
+
+    .dropdown-content {
+        /*REDACTED*/
+    }
+
+    input.select-dropdown {
+        /*REDACTED*/
+    }
+
+    .select {
+        /*REDACTED*/
+    }
+}

@@ -1,0 +1,50 @@
+// NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md
+
+
+// Collapsiable/accordion
+// ==========================================================================
+
+.collapsible {
+    border-radius: $border-radius;
+    overflow: hidden;
+
+    .collapsible-header {
+        /*REDACTED*/
+    }
+
+    .active {
+        .collapsible-header {
+            background-color: lighten($secondary-color, 30%);
+        }
+    }
+}
+
+// Container
+// ==========================================================================
+
+.container {
+    /*REDACTED*/
+}
+
+@media #{$medium-and-up} {
+    /*REDACTED*/
+}
+
+@media #{$large-and-up} {
+    /*REDACTED*/
+}
+
+// Forms
+// ==========================================================================
+
+.input-field > label {
+    /*REDACTED*/
+}
+
+
+// Tooltips
+// ==========================================================================
+
+.material-tooltip {
+    /*REDACTED*/
+}

@@ -1,0 +1,225 @@
+// NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md
+/// <reference path="../main.scss" />
+
+.m-card {
+    border: 1px solid $smoke;
+
+    &.card {
+        box-shadow: none;
+        border-radius: 6px;
+
+        &.user {
+            border: none;
+        }
+    }
+
+    // size
+
+    &--xs {
+        /*REDACTED*/
+    }
+
+    &--sm {
+        /*REDACTED*/
+    }
+
+    &--md {
+        /*REDACTED*/
+    }
+
+    // card styles
+
+    &--user {
+        /*REDACTED*/
+    }
+
+    &--assignment {
+        display: flex;
+        padding: 0 !important;
+
+        .bars {
+            align-self: auto;
+            align-content: center;
+            padding: 24px;
+            background-color: $white-smoke;
+        }
+
+        .industryExperience{
+            font-weight: 400;
+        }
+
+        @media #{$small-and-down} {
+            .bars {
+                background: none;
+                padding: 8px;
+            }
+
+            .fa-bars {
+                /*REDACTED*/
+            }
+
+            &__client {
+                /*REDACTED*/
+            }
+
+            &__title {
+                font-size: 12px !important;
+            }
+
+            &__year {
+                /*REDACTED*/
+            }
+
+            &__description {
+                /*REDACTED*/
+            }
+
+            &__assignmentcontainer {
+                /*REDACTED*/
+            }
+
+            &__icon-container {
+                display: flex;
+                align-items: center !important;
+                margin-left: auto;
+
+                font-size: small !important;
+                margin-left: -16px !important;
+                padding-left: 16px !important;
+            }
+        }
+
+        &__assignmentcontainer {
+            margin-left: 25px;
+            width: 100%;
+            // max-width: 90%;
+            margin-top: 16px;
+            margin-bottom: 16px;
+        }
+
+        &__title {
+            /*REDACTED*/
+        }
+
+        &__client {
+            /*REDACTED*/
+        }
+
+        &__year {
+            font-size: 12px;
+            text-align: left;
+        }
+
+        &__description {
+            /*REDACTED*/
+        }
+
+        &__icon-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-left: -25px;
+            margin-top: 16px;
+            padding: 16px 16px 0 25px;
+            border-top: 1px solid $smoke;
+
+            .switch label input[type='checkbox']:checked+.lever {
+                background-color: $secondary-color !important;
+            }
+
+            .switch label input[type='checkbox']:checked+.lever:after {
+                background-color: white;
+            }
+        }
+
+        &__lever {
+            /*REDACTED*/
+        }
+    }
+
+    &--flat {
+        /*REDACTED*/
+    }
+
+    &--blue {
+        /*REDACTED*/
+    }
+
+    &--yellow {
+        /*REDACTED*/
+    }
+
+    &--black {
+        background: $dark-grey;
+
+        .m-card__content {
+            /*REDACTED*/
+        }
+    }
+
+    &--yellow {
+        /*REDACTED*/
+    }
+
+    &--green {
+        /*REDACTED*/
+    }
+
+    &--green-light {
+        /*REDACTED*/
+    }
+
+    &--red {
+        background: $redacted-pink;
+    }
+
+    &__header {
+        padding: 1rem 1rem 0;
+
+        &--border {
+            padding: 1rem 1rem 1rem;
+            border-bottom: 1px solid $smoke;
+        }
+
+        .title {
+            /*REDACTED*/
+        }
+
+        .fas {
+            /*REDACTED*/
+        }
+    }
+
+    &__media {
+        /*REDACTED*/
+    }
+
+    &__media-title {
+        color: $space-black;
+        font-size: 1.35rem;
+        font-weight: 500;
+        margin-bottom: 5px;
+    }
+
+    &__media-meta {
+        /*REDACTED*/
+    }
+
+    &__content {
+        /*REDACTED*/
+    }
+
+    &__meta-heading {
+        /*REDACTED*/
+    }
+
+    &--btncontainer {
+        display: flex;
+        align-items: flex-end;
+        justify-content: end;
+    }
+
+    small {
+        /*REDACTED*/
+    }
+}

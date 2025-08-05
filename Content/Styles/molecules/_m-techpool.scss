@@ -1,0 +1,47 @@
+// NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md
+/// <reference path="../main.scss" />
+
+.m-techpool {
+    &__amount {
+        span {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+
+            @media #{$small-and-down} {
+                /*REDACTED*/
+            }
+
+            &.currency {
+                margin-left: 0.5rem;
+                font-size: 1.5rem;
+                color: darken($smoke, 10);
+            }
+        }
+    }
+
+    &__period-title {
+        /*REDACTED*/
+    }
+
+    &__period-interval {
+        /*REDACTED*/
+    }
+
+    &__step-btn {
+        @extend .btn-large;
+        background-color: $smoke;
+        color: $space-black;
+        padding: 0 1.5rem;
+
+        &:hover{
+            background-color: darken($smoke, 4);
+        }
+    }
+
+    .techname{
+        font-weight: bold;
+    }
+}

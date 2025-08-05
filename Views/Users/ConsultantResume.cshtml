@@ -1,0 +1,208 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+@using REDACTED.Hr.ViewModels
+@using Microsoft.AspNetCore.Http
+@using Newtonsoft.Json;
+@using REDACTED.Hr.Resources
+
+@model ConsultantResumeViewModel
+@inject IUserService UserService
+@inject SkillsLocalizationService _skillsLocalizationService
+@{
+    /*REDACTED*/
+}
+<article class="o-article u-push-horizontally">
+
+<div class="no-print layout-options">
+    <div class="edit-preview-info">
+        <h4>@Localizer["ConsultantProfileEditPreview"]</h4>
+        <span>@Localizer["ConsultantProfileEditPreviewHelpText"]</span>
+    </div>
+    <button class="a-btn" id="editBtn" role="button">@Localizer["Edit"]</button>
+    <button class="a-btn secondary">
+        <a class="linkBtn" asp-controller="Users" asp-action="ConsultantProfile" asp-route-name="@Model.User.UrlSegment">
+            @Localizer["Cancel"]
+        </a>
+    </button>
+
+    <form id="word-btn" asp-controller="Users" asp-action="ExportWordResume" asp-route-returnUrl="@Model.User.UrlSegment"
+          method="post" role="form">
+        <input id="companyField" name="company" type="hidden" />
+        <button class="a-floating-btn btn-floating btn-large waves-effect" type="submit">
+            <i class="fas fa-file-word"></i>
+        </button>
+    </form>
+
+    <button id="print-btn" data-page="@($"{Model.User.FullName}-CV-{Model.User.Company}")" class="a-floating-btn btn-floating btn-large waves-effect">
+        <i class="fas fa-file-pdf"></i>
+    </button>
+</div>
+<div class="m-resume">
+    <div id="resumelayout" class="redacted">
+        <div class="m-resume--toppage">
+            <div class="m-resume--userprofile">
+                @await Component.RenderUserDetails(UserDetailsTemplate.Resume)
+                <div class="m-resume--userprofile__jobtitle">
+                    @if (Model.ResumeTitle.ResumeTitle != null)
+                    {
+                        /*REDACTED*/
+                    }
+                </div>
+            </div>
+            <div class="logotype">
+                <img src="/images/logo.svg" class="hidden resumelogoredacted" alt="REDACTED" />
+
+                <p class="hidden redacted-slogan" alt="REDACTED">WE ARE REDACTED. DIGITAL EXPLORERS.</p>
+            </div>
+        </div>
+        <div class="m-resume--sidepage">
+            <!-- Note that "m4 l3" was added -->
+            <article>
+                <div class="m-resume--sidelist profile">
+                    <h4 class="m-resume--sidelist__title">
+                        @Localizer["Profile"] </h4>
+                    @if (Model.FreeText.FreeText != null)
+                    {
+                        /*REDACTED*/
+                    }
+                    else
+                    {
+                        /*REDACTED*/
+                    }
+                </div>
+
+                <div class="m-resume--sidelist ">
+                    <h6 class="m-resume--sidelist__title">
+                        @Localizer["Contact"]
+                    </h6>
+                    <div class="m-resume--sidelist__content contact">
+                        @await Component.RenderUserDetails(UserDetailsTemplate.Contact)
+                    </div>
+                </div>
+
+                <div class="m-resume--sidelist ">
+                    <h6 class="m-resume--sidelist__title">@Localizer["Languages"]</h6>
+                    @if (Model.Languages.Any())
+                    {
+                        <ul class="collection js-consultant-resume" data-page="languages">
+                            @foreach (var languageViewModel in Model.Languages)
+                            {
+                                <li class="dropzoneResume" hidden id="@languageViewModel.Language.Id" data-page="languages">
+                                    <div class="card-content m-card--assignment">
+                                        <div class="m-card--assignment__ m-resume--sidelist__content">
+                                            <div>
+                                                <span class="">@languageViewModel.Language.Title</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        /*REDACTED*/
+                    }
+                </div>
+                <div class="m-resume--sidelist">
+                    <h6 class="m-resume--sidelist__title">@Localizer["Company"]</h6>
+                    <ul class="collection js-consultant-resume">
+                        <div class="m-card--assignment__ m-resume--sidelist__content">
+                            <li class="dropzoneResume m-resume--sidelist__content">
+                                <span class="hidden redacted-slogan" alt="REDACTED"><i class="fas fa-building"></i>REDACTED 556811-1727</span>
+                            </li>
+                            <li class="dropzoneResume m-resume--sidelist__content">
+                                <span class="hidden redacted-slogan" alt="REDACTED"><i class="fas fa-map-marker-alt"></i>Hamngatan 40, 941 32, Pite&#229</span>
+                            </li>
+                            <li class="dropzoneResume m-resume--sidelist__content">
+                                <span class="hidden redacted-slogan" alt="REDACTED"><i class="fas fa-info-circle"></i><a href="https://redacted.com/">redacted.com</a></span>
+                            </li>
+                        </div>
+                    </ul>
+                </div>
+            </article>
+        </div>
+        <div class="m-resume--assignments">
+            <article>
+                <h4 class="m-resume--assignments__title ">@Localizer["TechSkills"]</h4>
+                <div>
+                    @if (Model.Qualifications.Any(q => !q.Qualification.IsIndustryExperience))
+                    {
+                        <ul id="qualifications_Ul_resume" class="m-resume--assignments__skill-boxes js-consultant-resume" data-page="qualifications">
+                            @foreach (var qualificationViewModel in Model.Qualifications.Where(q => !q.Qualification.IsIndustryExperience))
+                            {
+                                /*REDACTED*/
+                            }
+                        </ul>
+                    }
+                    else
+                    { <span>@Localizer["TechnicalSkillsNotAdded"]</span>}
+                </div>
+            </article>
+            <article>
+                <h4 class="m-resume--assignments__title ">@Localizer["Industries"]</h4>
+                <div>
+                    @if (Model.Qualifications.Any(q => q.Qualification.IsIndustryExperience))
+                    {
+                        <ul id="qualifications_Ul_resume" class="m-resume--assignments__skill-boxes js-consultant-resume" data-page="qualifications">
+                            @foreach (var qualificationViewModel in Model.Qualifications.Where(q => q.Qualification.IsIndustryExperience))
+                            {
+                                @if (!(Model.ShowSkillLevels && qualificationViewModel.Qualification.Value < Model.MinimumSkillLevel))
+                                {
+                                    <li class="dropzoneResume" hidden id="@qualificationViewModel.Qualification.Id" data-page="qualifications">
+                                        <div class="card-content m-card--assignment">
+                                            <div class="m-card--assignment__ m-resume--assignments__content">
+                                                <div>
+                                                    <span>
+                                                        @_skillsLocalizationService.GetLocalizedHtmlString(qualificationViewModel.Qualification.Title)
+                                                        @if (Model.ShowSkillLevels && qualificationViewModel.Qualification.Value.HasValue)
+                                                        {
+                                                            @("(" + qualificationViewModel.Qualification.Value + ")");
+                                                        }
+                                                        @if (Model.ShowYearsOfExperience && !String.IsNullOrWhiteSpace(qualificationViewModel.Qualification.YearsOfExperience))
+                                                        {
+                                                            @(qualificationViewModel.Qualification.YearsOfExperience);
+                                                        }
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                }
+                            }
+                        </ul>
+                    }
+                    else
+                    { <span>@Localizer["IndustriesNotAdded"]</span>}
+                </div>
+            </article>
+            <article>
+                <h4 class="m-resume--assignments__title no-page-break">@Localizer["FormerAssignments"]</h4>
+                @if (Model.Assignments.Any())
+                {
+                    /*REDACTED*/
+                }
+                else
+                {
+                    /*REDACTED*/
+                }
+            </article>
+            <article class="no-page-break">
+                @if (Model.Educations.Any())
+                {
+                    <h4 class="m-resume--assignments__title">@Localizer["Education"]</h4>
+                    <div id="education_Ul_resume" class="collection js-consultant-resume" data-page="educations">
+                        @foreach (var educationViewModel in Model.Educations)
+                        {
+                            /*REDACTED*/
+                        }
+                    </div>
+                }
+            </article>
+        </div>
+    </div>
+    <div id="editConsultant">
+        <div>@await Html.PartialAsync("ConsultantProfile", Model)</div>
+    </div>
+</div>
+
+</article>

@@ -1,0 +1,27 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+@model UsersViewModel
+@inject IUserService UserService
+
+<article class="o-article">
+    <div class="container">
+        <header class="u-border-bottom">
+            <h2 class="o-article__heading">@Localizer["Employees"]</h2>
+        </header>
+
+        <div id="filterBtn" class="m-filter-btn m-filter-btn--dropdown">
+            <button id="filter-btn" class="m-filter-btn--button a-btn a-btn--icon secondary">
+                <i class="fas fa-filter"></i> Filtrera
+            </button>
+            <div id="filter-select" class="m-filter-btn--dropdown-content">
+                <!-- REDACTED -->
+            </div>
+        </div>
+
+        <div class="row">
+            @foreach (var user in Model.Users)
+            {
+                /*REDACTED*/
+            }
+        </div>
+    </div>
+</article>

@@ -1,0 +1,48 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+@model ConsultantProfileListViewModel
+
+<article class="o-article">
+    <div class="container">
+        <section>
+            <div class="row">
+                <div class="col s12">
+                    <div class="m-card card">
+                        <div class="m-card__header m-card__header--border">
+                            <h4 class="u-display-2 u-display-bold u-clear-y">
+                                @Localizer["ConsultantProfileListHeader"]
+                            </h4>
+                        </div>
+                        <div class="m-card-content card-content">
+                            <table class="highlight">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            <a asp-route-orderBy="FullName">@Localizer["ConsultantProfileListFullName"]</a>
+                                        </th>
+                                        <th class="hide-on-med-and-down">
+                                            <a asp-route-orderBy="Email">@Localizer["ConsultantProfileListEmail"]</a>
+                                        </th>
+                                        <th class="hide-on-med-and-down">
+                                            <a asp-route-orderBy="OfficeLocation">@Localizer["ConsultantProfileListOfficeLocation"]</a>
+                                        </th>
+                                        <th>
+                                            <a asp-route-orderBy="LastUpdated">@Localizer["ConsultantProfileListLastUpdated"]</a>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var detail in Model.ConsultantProfileList)
+                                    {
+                                        /*REDACTED*/
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</article>
+
+

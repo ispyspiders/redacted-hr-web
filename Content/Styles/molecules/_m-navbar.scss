@@ -1,0 +1,148 @@
+// NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md
+/// <reference path="../main.scss" />
+
+.m-navbar {
+    background-color: $primary-color;
+    height: auto;
+    margin-bottom: 68px;
+
+    @media #{$medium-and-up} {
+        /*REDACTED*/
+    }
+
+    @media #{$medium-and-down} {
+        /*REDACTED*/
+    }
+
+    .nav-wrapper {
+        /*REDACTED*/
+    }
+
+    &__action-links {
+        /*REDACTED*/
+    }
+
+    &__nav-links {
+        margin-left: 188px;
+        margin-top: 20px;
+
+        &--link {
+            margin-left: 12px;
+            height: $navbar-height - 40px;
+            line-height: $navbar-height - 40px;
+            font-size: small;
+            font-weight: normal;
+            border-radius: 4px !important;
+            &:hover,
+            &.active {
+                background-color: lighten($light-grey, 10) !important;
+                color: $white;
+                border-radius: 4px !important;
+            }
+        }
+
+        &--link-profile {
+            margin-left: 12px;
+            height: $navbar-height - 40px;
+            line-height: $navbar-height - 40px;
+            font-size: small;
+            border-radius: 4px !important;
+            &:hover,
+            &.active {
+                background-color: lighten($light-grey, 10) !important;
+                color: $white;
+                border-radius: 4px !important;
+            }
+        }
+    }
+
+    &__subnavigation {
+        background-color: $secondary-color;
+        height: 48px;
+
+        @media (max-width: 941px) {
+            /*REDACTED*/
+        }
+
+        .subnavigation-label {
+            /*REDACTED*/
+        }
+        &--links {
+            /*REDACTED*/
+        }
+
+        &--link {
+            margin-left: -8px;
+            height: $navbar-height - 32px;
+            line-height: $navbar-height - 32px;
+            font-size: small !important;
+            font-weight: normal;
+
+            &:hover,
+            &.active {
+                .subnavigation-label {
+                    border-bottom: 4px solid;
+                    border-bottom-color: #ADE3EC;
+                }
+                background-color: $color-blue;
+            }
+        }
+    }
+
+    &__nav-trigger {
+        // override styles on needed materilize trigger class
+        &.sidenav-trigger {
+            /*REDACTED*/
+        }
+
+        overflow: hidden;
+        white-space: nowrap;
+        float: right;
+        z-index: 2;
+        position: relative;
+        transition: background 0.3s;
+        cursor: pointer;
+
+        &:hover {
+            // background: rgba(255, 255, 255, 0.2);
+            span,
+            span::before,
+            span::after {
+                background: darken($color-blue, 10);
+            }
+        }
+
+        span,
+        span::before,
+        span::after {
+            /* hamburger icon in CSS */
+            position: absolute;
+            display: inline-block;
+            height: 2px;
+            width: 20px;
+            background: rgba(255, 255, 255, 0.75);
+            cursor: pointer;
+
+            @media #{$small-and-down} {
+                /*REDACTED*/
+            }
+        }
+        span {
+            /*REDACTED*/
+        }
+        span::before,
+        span::after {
+            /*REDACTED*/
+        }
+        span::before {
+            /*REDACTED*/
+        }
+        span::after {
+            /*REDACTED*/
+        }
+    }
+}
+
+.m-navbar__link {
+    /*REDACTED*/
+}

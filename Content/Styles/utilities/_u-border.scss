@@ -1,0 +1,17 @@
+// NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md
+/// <reference path="../main.scss" />
+
+// borders
+.u-border {
+    border: 1px solid $smoke !important;
+}
+
+.u-border-bottom {
+    border: 0;
+    border-bottom: 1px solid $smoke !important;
+}
+
+.u-border-top {
+    border: 0;
+    border-top: 1px solid $smoke !important;
+}

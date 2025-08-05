@@ -1,0 +1,39 @@
+// NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md
+/// <reference path="../main.scss" />
+
+.m-appraisals {
+    &__question {
+        /*REDACTED*/
+    }
+
+    &__collapsible {
+        border: 0mm;
+        background-color: lighten($secondary-color, 20);
+        .active {
+            .collapsible-header {
+                background-color: lighten($secondary-color, 30) !important;
+            }
+        }
+
+        .collapsible-header {
+            background-color: lighten($secondary-color, 30) !important;
+            border-bottom: 0mm !important;
+        }
+        .collapsible-body {
+            /*REDACTED*/
+        }
+
+        li {
+            &.active {
+                background-color: lighten($secondary-color, 45) !important;
+                .fas {
+                    /*REDACTED*/
+                }
+            }
+        }
+
+        &--question {
+            /*REDACTED*/
+        }
+    }
+}

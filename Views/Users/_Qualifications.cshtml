@@ -1,0 +1,150 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+@using REDACTED.Hr.ViewModels
+@using Microsoft.Extensions.Localization
+@using REDACTED.Hr.Resources
+@model ConsultantResumeViewModel
+@inject IUserService UserService
+@inject ISkillService SkillService
+@inject SkillsLocalizationService _skillsLocalizationService
+
+@{
+    /*REDACTED*/
+}
+<article class="o-article">
+
+    <partial name="_ValidationErrors" />
+
+    <div class="">
+        <h4 class="u-display-2 u-display-bold u-clear-y mb-3">
+            @Localizer["Skills"]
+        </h4>
+
+        @if (Model.SaveToSession)
+        {
+            <div class="m-assignment-header">
+				<div>
+					<label class="toggleLabel">
+						<input type="checkbox" name="checkbox" id="toggleAll" class="js-exportable a-btn">
+						<span class="toggleText">
+                                <span id="toggle-hide-text" hidden>@Localizer["HideAll"]</span>
+                                <span id="toggle-show-text">@Localizer["ShowAll"]</span>
+                        </span>
+					</label>
+				</div>
+                
+                <div class="qualificationControls">
+
+                    <div class="a-btn--add setFocusOnInput">
+                        <a class="a-btn secondary a-btn--icon  modal-trigger" href="#modalS">
+                            <i class="fas fa-solid fa-filter"></i> @Localizer["Filter"]
+                        </a>
+                    </div>
+
+				    <div class="a-btn--add setFocusOnInput">
+					    <a class="a-btn secondary a-btn--icon  modal-trigger" href="#modalQ">
+						    <i class="fas fa-plus"></i> @Localizer["AddSkill"]
+					    </a>
+				    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="m-assignment-header">
+                <div class="m-modal--btnclear" policy-name="@PolicyNames.EditConsultantProfile" policy-user="@Model.User.UrlSegment">
+                    <a asp-controller="Users" asp-action="DeleteAllQualifications" asp-route-name="@Model.User.UrlSegment" method="post" type="submit">
+                        <div class="js-confirm a-btn" type="button" role="button">
+                            @Localizer["Clear"]
+                        </div>
+                    </a>
+                </div>
+
+                <div class="qualificationControls">
+                    <div class="a-btn--add setFocusOnInput" policy-name="@PolicyNames.EditConsultantProfile" policy-user="@Model.User.UrlSegment">
+                        <a class="a-btn secondary a-btn--icon  modal-trigger" href="#modalQ">
+                            <i class="fas fa-plus"></i>@Localizer["AddSkill"]
+                        </a>
+                    </div>
+
+                    @if (SkillService.GetAllSkillsByUserId(user.Id).Where(x => x.Value >= 3).Count() > 0)
+                    {
+                        <div class="a-btn--add" policy-name="@PolicyNames.EditConsultantProfile" policy-user="@Model.User.UrlSegment">
+                            <a class="a-btn secondary a-btn--icon" asp-controller="Users" asp-action="GetQualificationsFromSkills" method="post" type="submit">
+                                <i class="fas fa-file-import"></i> @Localizer["ImportFromSkillMap"]
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+    <div>
+        <ul class="m-collection collection js-draggable-container" data-page="qualifications" id="qualification_Ul">
+            @foreach (var qualificationViewModel in Model.Qualifications)
+            {
+                <li class="m-card card dropzone" id="@qualificationViewModel.Qualification.Id" draggable="true" data-page="qualifications">
+                    <div class="card-content m-card--assignment">
+                        <div class="bars"><i class="fas fa-bars"></i></div>
+                        <div class="m-card--assignment__assignmentcontainer">
+                            <div>
+                                <span class="m-card--assignment__title">
+                                    @_skillsLocalizationService.GetLocalizedHtmlString(qualificationViewModel.Qualification.Title)
+                                    @if (Model.ShowSkillLevels && qualificationViewModel.Qualification.Value.HasValue)
+                                    {
+                                        /*REDACTED*/
+                                    }
+                                    @if (Model.ShowYearsOfExperience && !String.IsNullOrWhiteSpace(qualificationViewModel.Qualification.YearsOfExperience))
+                                    {
+                                        /*REDACTED*/
+                                    }
+                                    @if (qualificationViewModel.Qualification.IsIndustryExperience)
+                                    {
+                                        <span class="industryExperience">&mdash; @Localizer["IndustryExperience"]</span>
+                                    }
+                                </span>
+                            </div>
+
+                             <div class="m-card--assignment__icon-container">
+                                <div class="switch m-card--assignment__icon">
+                                    <label class="m-card--assignment__lever">
+                                        <span>@Localizer["ShowInCV"]</span>
+                                        <input type="checkbox" class="js-exportable" name="checkbox" checked>
+                                        <span class="lever m-card--assignment__lever"></span>
+                                    </label>
+                                </div>
+                                <a class="a-btn a-btn--small dropdown-trigger" data-target="@("dropdownQualification"+qualificationViewModel.Qualification.Id)">
+                                    <span>@Localizer["Actions"]</span>
+                                    <i class="fas fa-angle-down"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            }
+        </ul>
+    </div>
+</article>
+
+<!-- Modal Structure -->
+<div id="modalQ" class="modal">
+    <div class="modal-content">
+        <div>@await Html.PartialAsync("_QualificationForm", new QualificationViewModel() { SaveToSession = Model.SaveToSession })</div>
+    </div>
+</div>
+
+<!-- Modal Structure -->
+<div id="modalS" class="modal">
+    <div class="modal-content">
+        <div>@await Html.PartialAsync("_SkillForm", new ConsultantResumeViewModel() {ShowSkillLevels = Model.ShowSkillLevels, MinimumSkillLevel = Model.MinimumSkillLevel, ShowYearsOfExperience = Model.ShowYearsOfExperience})</div>
+    </div>
+</div>
+
+<!-- Modal Structure -->
+<div id="modaleditQ" class="modal">
+    <div class="modal-content" id="editqualification"></div>
+</div>
+
+@foreach (var qualificationViewModel in Model.Qualifications)
+{
+    /*REDACTED*/
+} 

@@ -1,0 +1,96 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+﻿@model ManageUserTechpoolViewModel
+@{
+    /*REDACTED*/
+}
+
+<article class="o-article m-techpool">
+
+    <header>
+        <h2 class="o-article__heading">@Localizer["Techpool"]</h2>
+    </header>
+
+    <div class="m-card card">
+        <div class="m-card__content card-content">
+            <p>
+                @Localizer["WeUseThePotForTechAndLicenses"] <a href="">@Localizer["ReadHereForMoreInformation"]</a>
+            </p>
+        </div>
+    </div>
+
+    <div class="m-card m-card--green card">
+        <div class="m-techpool__amount m-card__content m-card--black card-content center white-text">
+            <span>@Model.TechpoolLeft.ToString("0.00") <span class="currency">SEK</span></span>
+        </div>
+    </div>
+
+    <section class="m-techpool__period">
+        <div class="m-card card">
+            <div class="m-card__content card-content">
+                <div class="row">
+                    <div class="col s2">
+                        <a role="button" class="m-techpool__step-btn btn-flat left" asp-controller="Users"
+                            asp-action="Techpool" asp-route-years="@( Model.YearsFromNow - 1 )">
+                            <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                    <div class="col s8">
+                        <h4 class="m-techpool__period-title center">@Model.Title</h4>
+                        <p class="m-techpool__period-interval center">@Model.PeriodStartDate.ToString("yyyy/MM/dd") @Localizer["To"] 
+                             @Model.PeriodEndDate.ToString("yyyy/MM/dd")</p>
+                    </div>
+                    <div class="col s2">
+                        <a role="button" class="m-techpool__step-btn btn-flat right" asp-controller="Users"
+                            asp-action="Techpool" asp-route-years="@( Model.YearsFromNow + 1 )">
+                            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <table class="highlight u-display-clearfix">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Purchased"]</th>
+                            <th>@Localizer["Name"]</th>
+                            <th>@Localizer["CostThisYear"]</th>
+                            <th>@Localizer["Total"]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var techpool in Model.Techpools)
+                        {
+                            <tr>
+                                <td>@techpool.PurchaseDate.ToString("yyyy/MM/dd")</td>
+                                <td class="techname">@techpool.Techname</td>
+                                <td>@techpool.SplitPrice.ToString("0.00") kr</td>
+                                <td>@techpool.Price.ToString("0.00") kr</td>
+                                <td>
+                                    @if (Model.CanEdit)
+                                    {
+                                    <a class="right" asp-controller="Users" asp-action="AddTechpool"
+                                        asp-route-years="@Model.YearsFromNow" asp-route-id="@techpool.Id">
+                                        <i class="fas fa-edit u-push-right" aria-hidden="true"></i>
+                                    </a>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </section>
+
+</article>
+
+@if (Model.CanEdit)
+{
+    <div class="">
+        <a data-position="left" data-tooltip="Lägg till inköp" class="a-btn a-btn--icon secondary" asp-controller="Users"
+            asp-action="AddTechpool" asp-route-years="@Model.YearsFromNow" asp-route-id="0">
+            <i class="fas fa-plus"></i> @Localizer["AddPurchase"]
+        </a>
+    </div>
+}

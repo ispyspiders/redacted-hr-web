@@ -1,0 +1,370 @@
+<!-- NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md -->
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AddSkillCategory" xml:space="preserve">
+    <value>Lägg till kompetenskategori</value>
+  </data>
+  <data name="NewSkillCategory" xml:space="preserve">
+    <value>Ny kompetenskategori</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Avbryt</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Spara</value>
+  </data>
+  <data name="DeleteCategory" xml:space="preserve">
+    <value>Radera kategori</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Radera</value>
+  </data>
+  <data name="NoSkills" xml:space="preserve">
+    <value>Inga kompetenser</value>
+  </data>
+  <data name="NewSkill" xml:space="preserve">
+    <value>Ny kompetens</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Lägg till</value>
+  </data>
+  <data name="NewCategory" xml:space="preserve">
+    <value>Ny kategori</value>
+  </data>
+  <data name="DeleteCategoryAndAllOfItsSkills" xml:space="preserve">
+    <value>Radera kategorin och alla dess kompetenser</value>
+  </data>
+  <data name="Skills" xml:space="preserve">
+    <value>Kompetenser</value>
+  </data>
+  <data name="AccountingBookkeeping" xml:space="preserve">
+    <value>Ekonomi</value>
+  </data>
+  <data name="Agile" xml:space="preserve">
+    <value>Agilt generellt</value>
+  </data>
+  <data name="Android dev" xml:space="preserve">
+    <value>Android utv</value>
+  </data>
+  <data name="Android ecosystem" xml:space="preserve">
+    <value>Android ekosystem</value>
+  </data>
+  <data name="AppDevelopment" xml:space="preserve">
+    <value>Apputveckling</value>
+  </data>
+  <data name="Apple ecosystem" xml:space="preserve">
+    <value>Apple ekosystem</value>
+  </data>
+  <data name="BusinessManagement" xml:space="preserve">
+    <value>Affärsägarskap</value>
+  </data>
+  <data name="CanTakeAssignmentsIndependently" xml:space="preserve">
+    <value>Kan ta ett uppdrag självständigt</value>
+  </data>
+  <data name="Client/CustomerManagement" xml:space="preserve">
+    <value>Underhålla affärsrelationer</value>
+  </data>
+  <data name="ClientMeetingsBookings" xml:space="preserve">
+    <value>Boka och träffa kunder (Nya &amp; gamla)</value>
+  </data>
+  <data name="Conversions" xml:space="preserve">
+    <value>Driva processen fram till affär</value>
+  </data>
+  <data name="CSS" xml:space="preserve">
+    <value>CSS-ramverk, m. m</value>
+  </data>
+  <data name="Design" xml:space="preserve">
+    <value>Designöga</value>
+  </data>
+  <data name="DetermineAndPresentBusinessCase" xml:space="preserve">
+    <value>Räkna och presentera Business Case</value>
+  </data>
+  <data name="DocumentManagement" xml:space="preserve">
+    <value>Dokumenthantering</value>
+  </data>
+  <data name="FollowUpOnCustomerSatisfaction" xml:space="preserve">
+    <value>Följa upp kundnöjdhet</value>
+  </data>
+  <data name="IdentifyLeads" xml:space="preserve">
+    <value>Identifiera affärer</value>
+  </data>
+  <data name="Illustrator" xml:space="preserve">
+    <value>Illustratör</value>
+  </data>
+  <data name="Intranet" xml:space="preserve">
+    <value>Intranät</value>
+  </data>
+  <data name="iOS (objective-c) dev" xml:space="preserve">
+    <value>iOS (objective-c) utv</value>
+  </data>
+  <data name="iOS (swift) dev" xml:space="preserve">
+    <value>iOS (swift) utv</value>
+  </data>
+  <data name="IRMProcessDevelopment" xml:space="preserve">
+    <value>IRM processutveckling</value>
+  </data>
+  <data name="Kompetens" xml:space="preserve">
+    <value>Kompetens</value>
+  </data>
+  <data name="Leadership" xml:space="preserve">
+    <value>Ledarskap</value>
+  </data>
+  <data name="LeadershipGeneral" xml:space="preserve">
+    <value>Ledarskap generellt</value>
+  </data>
+  <data name="LeadingInTheField" xml:space="preserve">
+    <value>Drivande inom området</value>
+  </data>
+  <data name="Methodology" xml:space="preserve">
+    <value>Metodik</value>
+  </data>
+  <data name="NeedAssistanceForAssignments" xml:space="preserve">
+    <value>Behöver assistans vid uppdrag</value>
+  </data>
+  <data name="NeedsAssesment" xml:space="preserve">
+    <value>Behovskartläggning (kravfångst)</value>
+  </data>
+  <data name="NoneLimitedKnowledgeOfSubject" xml:space="preserve">
+    <value>Ingen/begränsad kunskap i ämnet</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>Övrigt</value>
+  </data>
+  <data name="PresentationWritingSpeech" xml:space="preserve">
+    <value>Presentation skrift/tal</value>
+  </data>
+  <data name="ProcessMapping" xml:space="preserve">
+    <value>Processkartläggning</value>
+  </data>
+  <data name="ProjectManagement" xml:space="preserve">
+    <value>Projektledning</value>
+  </data>
+  <data name="PublicProcurement" xml:space="preserve">
+    <value>Offentlig upphandling</value>
+  </data>
+  <data name="QuotationWriting" xml:space="preserve">
+    <value>Offertskrivning</value>
+  </data>
+  <data name="Rating" xml:space="preserve">
+    <value>Gradering</value>
+  </data>
+  <data name="RiskAnalysis" xml:space="preserve">
+    <value>Riskanalys</value>
+  </data>
+  <data name="SkillsExperience" xml:space="preserve">
+    <value>Metoder/Erfarenhet av</value>
+  </data>
+  <data name="SystemManagement" xml:space="preserve">
+    <value>Förvaltning av system generellt</value>
+  </data>
+  <data name="TechnologiesAndFamiliarSoftware" xml:space="preserve">
+    <value>Teknik och områden</value>
+  </data>
+  <data name="Tools" xml:space="preserve">
+    <value>Verktyg</value>
+  </data>
+  <data name="UserFriendly" xml:space="preserve">
+    <value>Användbarhet</value>
+  </data>
+  <data name="VersionControl" xml:space="preserve">
+    <value>Versionshantering</value>
+  </data>
+  <data name="VeryGoodKnowledgeOfSubject" xml:space="preserve">
+    <value>Mycket goda kunskaper i ämnet</value>
+  </data>
+  <data name="WebDevelopment" xml:space="preserve">
+    <value>Webbutveckling</value>
+  </data>
+  <data name="Win phone dev" xml:space="preserve">
+    <value>Win phone utv</value>
+  </data>
+  <data name="Win phone ecosystem" xml:space="preserve">
+    <value>Win phone ekosystem</value>
+  </data>
+  <data name="WorkshopManagementModerator" xml:space="preserve">
+    <value>Workshop ledning/moderator</value>
+  </data>
+  <data name="3DVisualization" xml:space="preserve">
+    <value>3D-visualisering</value>
+  </data>
+  <data name="Animation" xml:space="preserve">
+    <value>Animering</value>
+  </data>
+  <data name="AzureDev" xml:space="preserve">
+    <value>Azure-utv</value>
+  </data>
+  <data name="BankingAndInsurance" xml:space="preserve">
+    <value>Bank och försäkring</value>
+  </data>
+  <data name="DevelopmentEnvironments" xml:space="preserve">
+    <value>Utvecklingsmiljöer</value>
+  </data>
+  <data name="EffectMapping" xml:space="preserve">
+    <value>Effektkartläggning</value>
+  </data>
+  <data name="FacilitateInnovationSprint" xml:space="preserve">
+    <value>Facilitera innovationssprint</value>
+  </data>
+  <data name="GraphicDesign" xml:space="preserve">
+    <value>Grafisk design</value>
+  </data>
+  <data name="ImageEditing" xml:space="preserve">
+    <value>Bildredigering</value>
+  </data>
+  <data name="Industry" xml:space="preserve">
+    <value>Industri</value>
+  </data>
+  <data name="IndustryExperience" xml:space="preserve">
+    <value>Branscherfarenhet</value>
+  </data>
+  <data name="ProjectLeaderInApps" xml:space="preserve">
+    <value>Projektledning inom appar</value>
+  </data>
+  <data name="ProjectLeaderInDocumentManagement" xml:space="preserve">
+    <value>Projektledning inom dokumenthantering</value>
+  </data>
+  <data name="ProjectLeaderInDomino" xml:space="preserve">
+    <value>Projektledning inom Domino</value>
+  </data>
+  <data name="ProjectLeaderInIntranet" xml:space="preserve">
+    <value>Projektledning inom intranät</value>
+  </data>
+  <data name="ProjectLeaderInWebb" xml:space="preserve">
+    <value>Projektledning inom webb</value>
+  </data>
+  <data name="SoundDesign" xml:space="preserve">
+    <value>Ljuddesign</value>
+  </data>
+  <data name="TestLeader" xml:space="preserve">
+    <value>Testledning</value>
+  </data>
+  <data name="Typography" xml:space="preserve">
+    <value>Typografi</value>
+  </data>
+  <data name="UserJourneyMapping" xml:space="preserve">
+    <value>Användarkartläggning</value>
+  </data>
+  <data name="VideoEditing" xml:space="preserve">
+    <value>Videoredigering</value>
+  </data>
+  <data name="UserExperience" xml:space="preserve">
+    <value>Användarupplevelse</value>
+  </data>
+</root>

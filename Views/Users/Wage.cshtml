@@ -1,0 +1,59 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+﻿@model UserWageViewModel
+@{
+	/*REDACTED*/
+}
+
+<article class="o-article">
+
+	<header>
+		<h2 class="o-article__heading">@Localizer["SalaryProgression"]</h2>
+    </header>
+
+	<section>
+
+    @if (Model.Wages.Any())
+    {
+		<ul class="collection">
+			@foreach (var wage in Model.Wages)
+			{
+				<li class="collection-item u-border m-card card">
+                    <div class="clearfix">
+                        <span class="u-display-bold">@wage.ValidFrom.ToString("yyyy-MM-dd")</span>
+                        <span class="u-display-bold right">@wage.Value.ToString("N0") SEK</span>
+                    </div>
+					@if (!string.IsNullOrEmpty(wage.Comment))
+					{
+                        /*REDACTED*/
+                    }
+					@if (Model.IsManager && !string.IsNullOrEmpty(wage.ManagerComment))
+					{
+                        /*REDACTED*/
+					}
+                    @if (Model.CanEdit)
+                    {
+                        <div class="u-display-clearfix">
+                            <a class="a-btn a-btn--small right " asp-controller="Users" asp-action="ManageWage" asp-route-id="@wage.Id">
+                                @Localizer["Edit"]
+                            </a>
+                            <a class="a-btn a-btn--small right a-btn--danger js-confirm u-push-right" asp-controller="Users" asp-action="DeleteWage" asp-route-id="@wage.Id">
+                                @Localizer["Delete"]
+                            </a>
+                            <br>
+                        </div>
+                    }
+				</li>
+			}
+        </ul>
+    }
+	</section>
+</article>
+
+@if (Model.CanEdit)
+{
+    <div class="">
+        <a data-position="left" data-tooltip="@Localizer["Add"]" class="a-btn a-btn--small secondary" asp-controller="Users" asp-action="ManageWage">
+            @Localizer["Add"]
+        </a>
+    </div>
+}

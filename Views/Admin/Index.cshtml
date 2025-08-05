@@ -1,0 +1,120 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+﻿@model ManageUsersViewModel
+@inject IUserService UserService
+
+<article class="o-article">
+    <div class="container">
+        <header>
+            <h2 class="o-article__heading">@Localizer["ManageUsers"]</h2>
+
+            <div class="m-modal--btncontainer">
+                <a data-position="left" data-tooltip="Importera användare" class="a-btn a-btn--icon a-btn--icon--main js-import-button modal-trigger" data-href="admin/import" href="#importModal">
+                    <i class="a-floating-btn__icon fas fa-file-import"></i>
+                    Importera användare
+                </a>
+            </div>
+        </header>
+
+        <!-- import modal -->
+        <div id="importModal" class="modal js-import-modal">
+            <div class="modal-content center">
+                <h4 class="u-display-2 u-display-bold">@Localizer["ImportingUsers"]...</h4>
+                <div class="preloader-wrapper big active">
+                    <div class="spinner-layer spinner-blue-only">
+                        <div class="circle-clipper left">
+                            <div class="circle"></div>
+                        </div><div class="gap-patch">
+                            <div class="circle"></div>
+                        </div><div class="circle-clipper right">
+                            <div class="circle"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+
+            <div class="col s12 m6">
+
+                <h4 class="u-display-2 u-display-bold">@Localizer["ActiveUsers"]</h4>
+
+                @foreach (var user in Model.ActiveUsers)
+                {
+                    <div class="m-card m-card--user m-card--xs card">
+
+                        <div class="m-card__content card-content">
+
+                            <div class="m-media">
+                                <div class="m-media__figure">
+                                    @if (UserService.GetProfilePhotoUrl(user.ObjectId) != null)
+                                    {
+                                        /*REDACTED*/
+                                    }
+                                    else
+                                    {
+                                        /*REDACTED*/
+                                    }
+                                </div>
+                                <div class="m-media__body">
+                                    <h5 class="m-card__title">@user.FullName</h5>
+                                    @if (!string.IsNullOrEmpty(user.Email))
+                                    {
+                                        <small>@user.Email</small><br>
+                                    }
+                                    <a class="u-display-tiny orange-text" asp-controller="Admin" asp-action="Deactivate" asp-route-id="@user.Id">
+                                        <i class="fas fa-ban"></i>&nbsp;@Localizer["DeActivate"]
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="col s12 m6">
+
+                <h4 class="u-display-2 u-display-bold">@Localizer["Inactive"]</h4>
+
+                @foreach (var user in Model.InactiveUsers)
+                {
+                    <div class="m-card m-card--user m-card--xs card">
+                        <div class="m-card__content card-content">
+
+                            <div class="m-media">
+                                <div class="m-media__figure">
+                                    @if (UserService.GetProfilePhotoUrl(user.ObjectId) != null)
+                                    {
+                                        /*REDACTED*/
+                                    }
+                                    else
+                                    {
+                                        /*REDACTED*/
+                                    }
+                                </div>
+                                <div class="m-media__body">
+                                    <h5 class="m-card__title">@user.FullName</h5>
+                                    @if (!string.IsNullOrEmpty(user.Email))
+                                    {
+                                        <small>@user.Email</small><br>
+                                    }
+                                    <a class="u-display-tiny" asp-controller="Admin" asp-action="Activate" asp-route-id="@user.Id">
+                                        <i class="fas fa-plus"></i> @Localizer["Activate"]
+                                    </a>
+                                    <span class="u-display-muted grey-text"> | </span>
+                                    <a class="u-display-tiny red-text js-confirm" asp-controller="Users" asp-action="TerminateEmployment" asp-route-name="@user.UrlSegment" policy-name="@PolicyNames.ManageUsers">
+                                        <i class="fas fa-trash-alt"></i>&nbsp;@Localizer["LocalizerTerminateEmployment"]
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+
+    </div>
+</article>

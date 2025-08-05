@@ -1,0 +1,51 @@
+// NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md
+/// <reference path="../main.scss" />
+
+.m-sidenav {
+    background: $dark-grey;
+    max-width: 283px;
+    overflow: hidden;
+
+    &__close {
+        /*REDACTED*/
+    }
+
+    &__link {
+        color: rgb(255, 255, 255) !important;
+        transition: background-color ease-in-out 0.25s;
+
+        &.active {
+            /*REDACTED*/
+        }
+
+        &.active,
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.15) !important;
+        }
+
+        i.fas {
+            /*REDACTED*/
+        }
+    }
+
+    &__brand-logo {
+        @media #{$small-and-down} {
+            /*REDACTED*/
+        }
+        background-color: transparent;
+
+        &.brand-logo {
+            /*REDACTED*/
+        }
+
+        @media #{$medium-and-up} {
+            background-color: $space-black;
+            width: $navbar-height;
+            height: $navbar-height;
+        }
+
+        &--image {
+            /*REDACTED*/
+        }
+    }
+}

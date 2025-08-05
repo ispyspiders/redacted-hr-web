@@ -1,0 +1,93 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+﻿@model UserDetailsViewModel
+
+@if (Model.User != null)
+{
+    <div class="m-card card user hide-on-small-only">
+        <div class="m-card__media center-align ">
+            @if (!string.IsNullOrEmpty(Model.ProfilePhotoUrl))
+            {
+                /*REDACTED*/
+            }
+            else
+            {
+                /*REDACTED*/
+            }
+            <h4 class="m-card__media-title">
+                @Model.User.FullName
+            </h4>
+            <span class="m-card__media-meta">@Model.User.Title</span>
+        </div>
+
+        <div class="m-card__content card-content">
+
+            <ul class="m-collection collection">
+                @if (!string.IsNullOrEmpty(Model.User.PhoneHome))
+                {
+                    <li class="m-collection__item collection-item small avatar">
+                        <span class="title">@Localizer["PhoneHome"]</span>
+                        <p>@Model.User.PhoneHome</p>
+                    </li>
+                }
+                @if (!string.IsNullOrEmpty(Model.User.PhoneWork))
+                {
+                    <li class="m-collection__item collection-item small avatar">
+                        <span class="title">@Localizer["PhoneWork"]</span>
+                        <p>@Model.User.PhoneWork</p>
+                    </li>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.User.StreetAddress) && !string.IsNullOrEmpty(Model.User.City) &&
+                            !string.IsNullOrEmpty(Model.User.PostalCode))
+                {
+                    <li class="m-collection__item collection-item small avatar">
+                        <span class="title">@Localizer["Address"]</span>
+                        <p>
+                            @Model.User.StreetAddress<br />
+                            @Model.User.PostalCode @Model.User.City
+                        </p>
+                    </li>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.User.PersonalIdentityNumber))
+                {
+                    <li class="m-collection__item collection-item small avatar">
+                        <span class="title">@Localizer["PersonalIdentityNumber"]</span>
+                        <p>
+                            @if (Model.CanViewPersonalIdentificationNumber)
+                            {
+                                <span>@Model.User.PersonalIdentityNumber </span> <span class="secondary">&mdash; @Model.User.Age @Localizer["YearsOfAge"]</span>
+                            }
+                            else
+                            {
+                                @Model.User.Age @Localizer["YearsOfAge"]
+                            }
+                        </p>
+                    </li>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.User.Email))
+                {
+                    <li class="m-collection__item collection-item small avatar">
+                        <span class="title">@Localizer["Email"]</span>
+                        <p>
+                            <a href="mailto:@Model.User.Email">@Model.User.Email</a>
+                        </p>
+                    </li>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.User.WorkplaceId))
+                {
+                    <li class="m-collection__item collection-item small avatar">
+                        <span class="title">Workplace</span>
+                        <p>
+                            <a target="_blank"
+                                href="REDACTED">Workplace
+                                @Localizer["Profile"]</a>
+                        </p>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+}

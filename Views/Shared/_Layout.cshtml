@@ -1,0 +1,68 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+﻿@inject IUserService UserService
+@{
+    /*REDACTED*/
+}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title>@Localizer["REDACTEDHR"]</title>
+
+        <webpack-asset type="Css" chunk-name="main" />
+
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.0/css/all.css" integrity="" crossorigin="anonymous">
+
+        <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto">
+
+        <link rel="icon" href="~/favicon.ico" type="image/x-icon">
+
+    </head>
+	<body>
+		<div class="no-print">
+			<nav class="m-navbar">
+				<div class="nav-wrapper">
+					<a href="/" class="a-brand-logo brand-logo">
+						<img src="/images/logo-color.svg" class="a-brand-logo__image" alt="REDACTED" />
+					</a>
+    
+					@await Component.RenderNavigation()
+           
+					<ul class="m-navbar__action-links right">
+						<li>
+							<form class="m-search js-search-autocomplete-form" autocomplete="off">
+								<input id="autoComplete" tabindex="1" class="m-search__field js-site-search" type="search" placeholder="@Localizer["Search"]">
+							</form>
+						</li>
+						<li>
+							<a href="#!" data-target="site-navigation" class="m-navbar__nav-trigger sidenav-trigger">
+								<span></span>
+							</a>
+						</li>
+						<li>
+							@await Html.PartialAsync("_SelectLanguagePartial")
+						</li>
+					</ul>
+				</div>
+				@if (currentUrl.Contains(usersController) && currentUrl.Contains(homeController) == false){
+					/*REDACTED*/
+				}else if(currentUrl.Contains(dashboardController) == false && currentUrl.Contains(usersController) == false && currentUrl.Contains(skillsController) == false  || currentUrl.Contains(manageSkills) ){
+					/*REDACTED*/
+				} 
+
+				@RenderSection("UserDetailsNavbar", required: false)
+			</nav>
+
+			@await Component.RenderNavigation(NavigationTemplate.SideNavigation)
+		</div>
+ 
+
+		<div class="container-fluid">
+			@RenderBody()
+		</div>
+
+		<webpack-asset type="Js" chunk-name="main"></webpack-asset>
+	</body>
+</html>

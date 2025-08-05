@@ -1,0 +1,104 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+﻿@model UserFollowupsViewModel
+
+<script>
+	var charts = [];
+	var chartAnswers = [];
+</script>
+@{
+	/*REDACTED*/
+}
+
+@if (Model.Followups.Any())
+{
+<ul class="collapsible z-depth-0" id="accordion">
+	@foreach (var followupList in Model.Followups)
+	{
+		var followup = followupList.First().Followup;
+
+		<li data-chart-index="@(chartIndex)">
+			<div class="collapsible-header" id="heading@(followup.Id)">
+				<h5 class="u-display-1 u-display-bold u-clear-y">
+					@(followup.Title)
+				</h5>
+			</div>
+
+			<div id="collapse@(followup.Id)" class="collapsible-body">
+                @if (Model.CanEdit)
+                {
+                    <div>
+                        <ul class="m-collection collection">
+                            @foreach (var answer in followupList.Where(x => x.ManagerCommentNeededNotificationSent.HasValue && string.IsNullOrEmpty(x.ManagerComment)).OrderBy(x => x.ManagerCommentNeededNotificationSent))
+                            {
+                                <li class="m-collection__item collection-item justify-content-between js-followup-comment-answer-wrap" data-answer-index="@(followupList.OrderBy(x => x.Sent).ToList().IndexOf(answer))">
+                                    <div>
+                                        @(Model.User.FullName) @Localizer["answered"] "@(answer.Followup.Alternatives.FirstOrDefault(x => x.Value == answer.Value)?.Title)", @(answer.Answered.Value.ToShortDateString()) @(answer.Answered.Value.ToString("HH:mm")). 
+                                        <br>@Localizer["ThisShouldBeHandleWriteACommentAndCloseTheErrand"]
+                                    </div>
+                                    <form asp-controller="Followup" asp-action="CommentFollowupAnswer" method="post" class="m-table-content--followupform">
+                                        <div class="input-field">
+                                            <textarea name="comment" id="followup-comment@(answer.Id)" placeholder="@Localizer["WriteCommentHere"]"></textarea>
+                                        </div>
+                                        <div class="m-modal--btncontainer">
+                                            <input type="hidden" name="followupAnswerId" value="@(answer.Id)" />
+                                            <button class="a-btn a-btn--small js-followup-comment-answer-button" type="submit">
+                                                @Localizer["SaveAndClose"]
+                                            </button>
+                                        </div>
+                                    </form>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                }
+                <canvas id="followup@(followup.Id)"></canvas>
+			</div>
+		</li>
+
+		<script>
+			var canvas@(followup.Id) = document.getElementById("followup@(followup.Id)");
+			var ctx@(followup.Id) = canvas@(followup.Id).getContext('2d');
+
+			var data@(followup.Id) = [];
+			var labels@(followup.Id) = [];
+			var answers@(followup.Id) = [];
+			var pointBackgroundColor@(followup.Id) = [];
+			var pointBorderColor@(followup.Id) = [];
+			var pointStyle@(followup.Id) = [];
+			var pointRadius@(followup.Id) = [];
+			var pointHoverRadius@(followup.Id) = [];
+
+			@foreach (var answer in followupList.OrderBy(x => x.Sent)) {
+				/*REDACTED*/
+			}
+
+			chartAnswers.push(answers@(followup.Id));
+
+			var labelText@(followup.Id) = ['Ej svarat'];
+			@foreach (var alternative in followup.Alternatives) {
+				/*REDACTED*/
+			}
+
+			function getLabelText@(followup.Id)(value)
+			{
+				/*REDACTED*/
+			}
+
+			var cfg@(followup.Id) = {
+				/*REDACTED*/
+			};
+
+			var followupChart@(followup.Id) = new Chart(ctx@(followup.Id), cfg@(followup.Id));
+			canvas@(followup.Id).onclick = function (evt) {
+				/*REDACTED*/
+			};
+
+			charts.push(followupChart@(followup.Id));
+		</script>
+		chartIndex++;
+		expanded = new { ariaExpanded = "false", show = "" };
+	}
+</ul>
+} else {
+    /*REDACTED*/
+}

@@ -1,0 +1,39 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+﻿@model UserIntroductionViewModel
+@{
+	/*REDACTED*/
+}
+
+<article class="o-article">
+    <header>
+		<h2 class="o-article__heading">@Localizer["Introduction"]</h2>
+	</header>
+
+	<form asp-controller="Users" asp-action="EditIntroduction" method="post">
+
+		<div class="input-field">
+            <input type="text" class="datepicker" asp-for="User.ConfidentialityAgreementSigned" />
+			<label asp-for="User.ConfidentialityAgreementSigned">@Localizer["ConfidentialityAgreementSigned"]</label>
+		</div>
+
+		<div class="input-field">
+            <input type="text" class="datepicker" asp-for="User.EmployeeManualSeen" />
+			<label asp-for="User.EmployeeManualSeen">@Localizer["AcknowledgedPersonnelHandbook"]</label>
+		</div>
+
+        <partial name="_ValidationErrors" />
+
+<div class="m-modal--btncontainer">
+<div class="input-field col m9 m-modal--cancelbtn">
+                        <a asp-controller="Users" asp-action="Relatives" asp-route-name="@Model.User.UrlSegment">
+                            <button class="a-btn right" type="button" role="button" href="">@Localizer["Cancel"]</button>
+                        </a>
+                    </div>
+		<div class="input-field m-modal--submitbtn">
+			<button class="a-btn" type="submit">@Localizer["Save"]</button>
+		</div>
+</div>
+
+		<input asp-for="User.ObjectId" />
+	</form>
+</article>

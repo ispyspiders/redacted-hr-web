@@ -1,0 +1,32 @@
+// NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md
+﻿/// <reference path="../main.scss" />
+
+.a-initials {
+    display: flex;
+    align-items: center;
+    height: 64px;
+    width: 64px;
+    margin: 0 auto;
+    background: $medium-grey;
+    color: $white;
+    font-weight: bold;
+    text-align: center;
+    justify-content: center;
+    border-radius: 50%;
+
+    &--light {
+        background-color: $white-smoke;
+        color: $dark-grey;
+    }
+}
+
+.a-initials--sm {
+    /*REDACTED*/
+}
+
+.a-initials--list {
+    width: 60px;
+    height: 60px;
+    color: $white;
+    font-weight: bold;
+}

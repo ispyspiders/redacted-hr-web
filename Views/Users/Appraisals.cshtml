@@ -1,0 +1,86 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+﻿@model UserAppraisalsViewModel
+@{
+	/*REDACTED*/
+}
+
+<article class="o-article">
+
+	<header>
+		<h2 class="o-article__heading">@Localizer["Appraisal"]</h2>
+    </header>
+
+	@if (!Model.Appraisals.Any())
+	{
+		/*REDACTED*/
+	}
+
+    <ul class="m-appraisals collapsible z-depth-0">
+        @foreach (var appraisal in Model.Appraisals)
+		{
+            <li>
+                <div class="collapsible-header">
+                    @if (appraisal.ManagerLock)
+                    {
+                        /*REDACTED*/
+                    }
+                    else {
+                        /*REDACTED*/
+                    }
+                    <span class="u-display-bold">@appraisal.Date.ToString("yyyy-MM-dd")</span>
+                </div>
+                <div class="collapsible-body">
+                    <ul class="collection">
+                    @if(appraisal.Manager != null)
+                    {
+                        /*REDACTED*/
+                    }
+                    @foreach (var question in Model.Questions)
+                    {
+                        <li class="collection-item u-clear-inner-z">
+                            <div class="m-appraisals__question u-display-1">@question.Value
+                                <span class="a-badge new @(appraisal.GetAppraisalRating(question.Key) > 5 ? null : "low-value")" data-badge-caption="">@appraisal.GetAppraisalRating(question.Key)</span>
+                            </div>
+
+                            @if (!string.IsNullOrEmpty(appraisal.GetAppraisalComment(question.Key)))
+                            {
+                                /*REDACTED*/
+                            }
+
+                            @if (Model.IsManager && !string.IsNullOrEmpty(appraisal.GetAppraisalManagerComment(question.Key)))
+                            {
+                                /*REDACTED*/
+                            }
+                        </li>
+                    }
+                    </ul>
+
+                    <div class="u-display-clearfix">
+                        <br>
+                        @if (Model.CanEdit && (!appraisal.ManagerLock || Model.IsManager))
+                        {
+                            <a class="right a-btn a-btn--small u-push-left" asp-controller="Users" asp-action="ManageAppraisal" asp-route-id="@appraisal.Id">
+                                @Localizer["Edit"]
+                            </a>
+                        }
+                        @if (Model.IsManager)
+                        {
+                            <a class="right a-btn a-btn--danger a-btn--small js-confirm" asp-controller="Users" asp-action="DeleteAppraisal" asp-route-id="@appraisal.Id">
+                                @Localizer["Delete"]
+                            </a>
+                        }
+                    </div>
+                </div>
+            </li>
+        }
+    </ul>
+</article>
+
+@if (Model.CanEdit)
+{
+    <div class="">
+        <a title="Lägg till" class="a-btn a-btn--small secondary" data-position="left" data-tooltip="@Localizer["AddNew"]" asp-controller="Users" asp-action="ManageAppraisal">
+            @Localizer["AddNew"]
+        </a>
+    </div>
+}

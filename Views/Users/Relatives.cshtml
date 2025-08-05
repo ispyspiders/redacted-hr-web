@@ -1,0 +1,113 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+﻿@model UserRelativesViewModel
+@{
+	/*REDACTED*/
+}
+
+<article class="o-article">
+
+    <header>
+        <h2 class="o-article__heading">@Localizer["Relatives"]</h2>
+    </header>
+
+    <partial name="_ValidationErrors" />
+
+	<section class="mt-4">
+        @if(Model.Relatives == null || Model.Relatives.Count == 0)
+        {
+            /*REDACTED*/
+        }
+		<div class="row">
+			@foreach (var relative in Model.Relatives)
+			{
+                <div class="col s12 m6">
+                    <div class="m-card m-card--xs card">
+                        <div class="m-card__content card-content">
+                            <div class="a-ice">
+                                <div class="row">
+                                    <div class="col s12">
+                                        <h5 class="a-ice__heading">@relative.Name</h5>
+                                        @if (!string.IsNullOrEmpty(relative.Relation))
+                                        {
+                                            /*REDACTED*/
+                                        }
+                                        @if (!string.IsNullOrEmpty(relative.Comment))
+                                        {
+                                            /*REDACTED*/
+                                        }
+                                    </div>
+                                    <div class="col s12 u-push-vertically">
+                                        @if (!string.IsNullOrEmpty(relative.Phone))
+                                        {
+                                            /*REDACTED*/
+                                        }
+                                        @if (!string.IsNullOrEmpty(relative.Email))
+                                        {
+                                            /*REDACTED*/
+                                        }
+                                        @if (!string.IsNullOrEmpty(relative.StreetAddress))
+                                        {
+                                            /*REDACTED*/
+                                        }
+                                    </div>
+                                </div>
+                                <p class="u-display-clearfix">
+                                    <a class="a-btn a-btn--small right" role="button" asp-controller="Users" asp-action="ManageUserRelative" asp-route-id="@relative.Id">@Localizer["Edit"]</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+			}
+		</div>
+
+        @if (Model.CanEdit)
+        {
+            <div class="">
+                <a class="a-btn a-btn--icon secondary" data-position="left" data-tooltip="@Localizer["AddRelative"]" asp-controller="Users" asp-action="ManageUserRelative">
+                    <i class="fas fa-plus"></i> @Localizer["AddRelative"]
+                </a>
+                </div>
+        }   
+	</section>
+
+
+	<section class="clearfix">
+		<h2 class="o-article__heading">@Localizer["Child"]</h2>
+        @if(Model.Children == null || Model.Children.Count == 0)
+        {
+            /*REDACTED*/
+        }
+		<div class="row">
+			@foreach (var child in Model.Children)
+			{
+				<div class="col s12 m6">
+					<div class="m-card m-card--xs card">
+						<div class="m-card__content card-content">
+                            <div class="a-ice">
+                                <div class="row">
+                                    <div class="col s12">
+                                        <h5 class="a-ice__heading">@child.Name</h5>
+                                        <span class="a-ice__title">@Localizer["Age"]: @child.Age</span><br>
+                                    </div>
+                                </div>
+                                <p class="u-display-clearfix">
+                                    <a class="a-btn a-btn--small right" role="button" asp-controller="Users" asp-action="ManageUserChild" asp-route-id="@child.Id">@Localizer["Edit"]</a>
+                                </p>
+                            </div>
+                        </div>
+					</div>
+				</div>
+			}
+		</div>
+	</section>
+</article>
+
+@if (Model.CanEdit)
+{
+    <div class="">
+                <a class="a-btn a-btn--icon secondary" data-position="left" data-tooltip="@Localizer["AddChild"]" asp-controller="Users" asp-action="ManageUserChild">
+                    <i class="fas fa-plus"></i> @Localizer["AddChild"]
+                </a>
+    </div>
+}

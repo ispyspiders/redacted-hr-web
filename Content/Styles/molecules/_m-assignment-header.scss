@@ -1,0 +1,14 @@
+// NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md
+.m-assignment-header {
+    display: flex;
+    margin-left: auto;
+    justify-content: space-between;
+
+    .qualificationControls{
+        display: flex;
+        // flex-direction: column;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: 8px;
+    }
+}

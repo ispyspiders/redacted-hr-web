@@ -1,0 +1,226 @@
+// NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md
+.m-resume {
+  min-height: 297mm;
+  width: 210mm;
+  margin: auto;
+  margin-bottom: 50px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+
+  #resumelayout {
+    /*REDACTED*/
+  }
+
+  .hidden {
+    /*REDACTED*/
+  }
+
+  box-shadow: 0 0 0.5cm rgba(0, 0, 0, 0.5);
+
+  @media print {
+
+    .no-print,
+    .no-print * {
+      /*REDACTED*/
+    }
+
+    margin: 0;
+    width: 100%;
+    box-shadow: none;
+  }
+
+  .page-break {
+    /*REDACTED*/
+  }
+
+  @media #{$small-and-down} {
+    /*REDACTED*/
+  }
+
+  &--toppage {
+    /*REDACTED*/
+  }
+
+  &--sidepage {
+    /*REDACTED*/
+  }
+
+  &--userprofile {
+    /*REDACTED*/
+  }
+
+  &--sidelist {
+    padding-left: 30px;
+
+    &__title {
+      font-size: medium !important;
+      font-weight: bold;
+      letter-spacing: 2px;
+      padding-bottom: 5px;
+      border-bottom: solid $light-grey !important;
+      border-bottom-width: thin !important;
+      margin: 20px 0;
+    }
+
+    &__content {
+      /*REDACTED*/
+    }
+
+    .contact {
+      /*REDACTED*/
+    }
+
+    .aboutmetext {
+      /*REDACTED*/
+    }
+  }
+
+  &--assignments {
+    /*REDACTED*/
+  }
+
+  footer {
+    /*REDACTED*/
+  }
+
+  .logotype {
+    /*REDACTED*/
+  }
+
+  .redacted {
+    .resumelogoredacted {
+      display: inline-block !important;
+      align-self: center;
+      width: 100px;
+      background-color: $space-black;
+    }
+
+    .redacted-slogan {
+      /*REDACTED*/
+    }
+
+    .m-resume--sidelist {
+      &__title {
+        color: $space-black;
+      }
+
+      &__content {
+        .fas {
+          color: $redacted-yellow;
+          width: 20px;
+          text-align: center;
+        }
+      }
+
+      &__content-educations {
+        .fas {
+          color: $redacted-yellow;
+          width: 20px;
+        }
+      }
+    }
+
+    .m-resume--assignments {
+      &__title {
+        color: $space-black;
+        padding-bottom: 5px;
+      }
+
+      &__skill-boxes {
+        li {
+          background-color: $color-blue;
+        }
+      }
+
+      &__content {
+        .fas {
+          padding-right: 10px;
+          color: $redacted-yellow;
+          width: 20px;
+        }
+      }
+    }
+
+    .redacted-footer {
+      /*REDACTED*/
+    }
+  }
+
+  .substorm {
+    /*REDACTED*/
+  }
+
+  .dropzoneResume:not([hidden]) {
+    /*REDACTED*/
+  }
+}
+
+.cloudspin {
+  /*REDACTED*/
+}
+
+hidden {
+  /*REDACTED*/
+}
+
+.driftwind {
+  /*REDACTED*/
+}
+
+@media print {
+
+  .no-print,
+  .no-print * {
+    /*REDACTED*/
+  }
+
+  .no-page-break {
+    /*REDACTED*/
+  }
+}
+
+@page {
+  /*REDACTED*/
+}
+
+@page :first {
+  /*REDACTED*/
+}
+
+.layout-options {
+  width: 210mm;
+  margin: auto;
+  margin-bottom: 30px;
+
+  .edit-preview-info {
+    /*REDACTED*/
+  }
+
+  .fas {
+    /*REDACTED*/
+  }
+
+  #print-btn {
+    /*REDACTED*/
+  }
+
+  #word-btn {
+    /*REDACTED*/
+  }
+
+  .linkBtn {
+    color: $space-black;
+  }
+
+  .a-btn {
+    /*REDACTED*/
+  }
+
+  @media #{$medium-and-down} {
+    /*REDACTED*/
+  }
+
+  @media #{$small-and-down} {
+    /*REDACTED*/
+  }
+}

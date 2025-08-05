@@ -1,0 +1,42 @@
+// NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md
+.m-table-content {
+    display: flex;
+    color: black;
+
+    i {
+        margin-left: auto;
+        color: $space-black;
+    }
+
+    &--cancelbtn {
+        .a-btn {
+            background-color: $smoke;
+            color: $space-black;
+            float: right;
+            font-size: 0.75rem;
+            padding: 0.5rem 1rem;
+            margin-right: 12px;
+        }
+    }
+
+    &--previewbtn {
+        .a-btn {
+            background-color: $space-black;
+            float: right;
+            font-size: 0.75rem;
+            padding: 0.5rem 1rem;
+        }
+    }
+
+    &--followupform{
+        textarea {
+            padding: 0.5rem;
+            border-radius: 5px;
+            border: 1px solid $smoke;
+            background-color: $white;
+        &:focus{
+            outline: $secondary-color 3px solid;
+        }
+        }
+    }
+}

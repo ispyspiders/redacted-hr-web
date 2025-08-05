@@ -1,0 +1,87 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+﻿@model UserDetailsViewModel
+@{
+	/*REDACTED*/
+}
+
+<article class="o-article">
+	<header>
+		<h2 class="o-article__heading">@Localizer["EditUserData"]</h2>
+	</header>
+	<br>
+	<form class="js-details-form" asp-controller="Users" asp-action="EditDetails" method="post">
+
+		<div class="input-field">
+			<label class="active" asp-for="User.PersonalIdentityNumber">@Localizer["PersonalNumber"] (YYYYMMDD-NNNN)</label>
+			<input asp-for="User.PersonalIdentityNumber" autofocus />
+		</div>
+
+		<div class="input-field">
+			<label class="active" asp-for="User.WorkplaceId">Workplace id (Facebook Workplace)</label>
+			<input asp-for="User.WorkplaceId" />
+		</div>
+
+		<div class="input-field">
+			<label class="active" asp-for="User.PhoneHome">@Localizer["PhoneHome"]</label>
+			<input asp-for="User.PhoneHome" />
+		</div>
+
+		<div class="input-field">
+			<label class="active" asp-for="User.StreetAddress">@Localizer["StreetAddress"]</label>
+			<input asp-for="User.StreetAddress" />
+		</div>
+
+		<div class="input-field">
+			<label class="active" asp-for="User.PostalCode">@Localizer["PostalCode"]</label>
+			<input asp-for="User.PostalCode" />
+		</div>
+
+		<div class="input-field">
+			<label class="active" asp-for="User.City">@Localizer["City"]</label>
+			<input asp-for="User.City" />
+		</div>
+
+		<div class="input-field">
+			<label class="active" asp-for="User.ClothingSize">@Localizer["ClothingSize"]</label>
+			<select asp-for="User.ClothingSize" asp-items="Html.GetEnumSelectList<ClothingSize>()"></select>
+		</div>
+
+		<div class="input-field">
+			<label class="active" asp-for="User.Allergies">@Localizer["Allergies"]</label>
+			<input asp-for="User.Allergies" />
+		</div>
+
+		<div class="input-field">
+			<label class="active" asp-for="User.SpecialDiet">@Localizer["Specialdiet"]</label>
+			<input asp-for="User.SpecialDiet" />
+		</div>
+
+		<div class="input-field">
+			<label class="active" asp-for="User.HealthCheck">@Localizer["DateForLatestHealthCheck"]</label>
+			<input type="text" class="datepicker" asp-for="User.HealthCheck" />
+		</div>
+
+		<div class="input-field">
+			<label class="active" asp-for="User.Cpr">@Localizer["DateForCPRTraining"]</label>
+			<input type="text" class="datepicker" asp-for="User.Cpr" />
+		</div>
+
+		<partial name="_ValidationErrors" />
+
+		<div class="m-modal--btncontainer">
+			<div class="input-field col m9 m-modal--cancelbtn">
+				<a asp-controller="Users" asp-action="Details" asp-route-name="@Model.User.UrlSegment">
+					<button class="a-btn secondary right" type="button" role="button"
+						href="">@Localizer["Cancel"]</button>
+				</a>
+			</div>
+			<div class="input-field m-modal--submitbtn">
+				<button type="submit" class="a-btn right">@Localizer["Save"]</button>
+			</div>
+		</div>
+
+		<input asp-for="User.ObjectId" />
+
+	</form>
+
+</article>

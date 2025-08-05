@@ -1,0 +1,57 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+﻿@model UserSkillsViewModel
+@using REDACTED.Hr.Extensions
+@{
+	/*REDACTED*/
+}
+
+<article class="o-article">
+
+	<header>
+		<h2 class="o-article__heading">@Localizer["SkillsMap"]</h2>
+	</header>
+
+    <div class="m-card card">
+        <div class="m-card__content card-content">
+            <h4 class="m-card__heading u-display-1 u-clear-y u-display-bold">
+                <i class="fas fa-info-circle"></i>
+                @Localizer["Rating"]
+            </h4>
+            <ul>
+                <li>1. @Localizer["NoneLimitedKnowledgeInSubject"]</li>
+                <li>2. @Localizer["NeedAssistanceForAssignments"]</li>
+                <li>3. @Localizer["CanTakeAssignmentIndependently"]</li>
+                <li>4. @Localizer["VeryGoodKnowledgeOfSubject"]</li>
+                <li>5. @Localizer["LeadingInTheField"]</li>
+            </ul>
+        </div>
+    </div>
+
+	<ul class="m-collection collection">
+		@foreach (var category in Model.SkillsTree.OrderBy(c => c.Title))
+		{
+			<li class="collection-item">
+                <h4 class="u-display-2">@Localizer[category.Title]</h4>
+
+				<ul class="m-collection m-collection--border collection">
+					@foreach (var skill in category.Skills.OrderBy(x => x.Title))
+					{
+						<li class="m-collection-item collection-item">
+                            <a href="/skills/@category.UrlSegment/@skill.UrlSegment">@Localizer[skill.Title]</a>
+                            <span class="new a-badge @(skill.Value > 2 ? null : "low-value")" data-badge-caption="">@skill.Value</span>
+						</li>
+					}
+				</ul>
+			</li>
+		}
+	</ul>
+</article>
+
+@if (Model.CanEdit)
+{
+    <div class="">
+        <a data-position="left" data-tooltip="Redigera" class="a-btn a-btn--small secondary" asp-controller="Users" asp-action="EditSkills">
+            @Localizer["Edit"]
+        </a>
+    </div>
+}

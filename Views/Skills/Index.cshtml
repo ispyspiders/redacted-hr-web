@@ -1,0 +1,125 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+﻿@using REDACTED.Hr.Resources
+@model SkillCategoriesViewModel
+@inject SkillsLocalizationService _skillsLocalizationService
+
+<article class="o-article">
+    <div class="container">
+        <header>
+            <h2 class="o-article__heading">@Localizer["Skills"]</h2>
+
+            <div class="m-modal--btncontainer">
+                <a data-position="left" data-tooltip="@Localizer["NewCategory"]"
+                    class="a-btn a-btn--icon a-btn--icon--main modal-trigger" href="#addCategoryModal">
+                    <i class="fas fa-plus" aria-hidden="true"></i>
+                    @Localizer["NewCategory"]
+                </a>
+            </div>
+        </header>
+
+        <div id="addCategoryModal" class="modal">
+            <form asp-controller="Skills" asp-action="AddCategory" method="post">
+                <div class="modal-content">
+                    <h4>@Localizer["AddSkillCategory"]</h4>
+
+                    <div class="a-alert a-alert--danger hide js-category-add-errors"></div>
+
+                    <div class="u-push-vertical">
+                        <div class="input-field clearfix">
+                            <input id="title" class="js-category-name-input" name="title" type="text">
+                            <label for="title">@Localizer["NewSkillCategory"]</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer m-modal m-modal--btncontainer">
+                    <div class="m-modal--cancelbtn">
+                        <a href="#!" class="modal-close a-btn">@Localizer["Cancel"]</a>
+                    </div>
+                    <div class="m-modal--submitbtn">
+                        <input type="submit" value="@Localizer["Save"]" class="a-btn js-category-add">
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <p class="u-border-bottom"></p>
+
+        <partial name="_ValidationErrors" />
+
+        <ul class="m-collection collection js-categories-list">
+
+            @foreach (var category in Model.SkillCategories)
+            {
+                <li class="collection-item js-category-container">
+                    <div class="collection-header u-border-bottom">
+                        <h4 class="u-display-2 u-display-bold js-skill-category-title">
+                            @_skillsLocalizationService.GetLocalizedHtmlString(category.Title)
+
+                            <div class="secondary-content">
+                                <form asp-controller="Skills" asp-action="DeleteCategory" method="post">
+                                    <input id="id" name="id" value="@category.Id" type="hidden">
+                                    <button data-position="left"
+                                        data-tooltip="@Localizer["DeleteCategoryAndAllOfItsSkills"]" type="submit"
+                                        class="a-btn a-btn--small a-btn--danger tooltipped js-category-confirm-remove">
+                                        @Localizer["DeleteCategory"]
+                                    </button>
+                                </form>
+                            </div>
+                        </h4>
+                    </div>
+
+                    <ul class="m-collection m-collection--border collection" data-category-id="@category.Id">
+                        @if (!category.Skills.Any())
+                        {
+                            <li class="m-collection__item collection-item u-display-fade js-category-none">
+                                <em>@Localizer["NoSkills"]</em>
+                            </li>
+                        }
+
+                        @foreach (var skill in category.Skills.OrderBy(x => x.Title))
+                        {
+                            <li class="m-collection__item collection-item u-display-fade js-skill-row">
+                                <span
+                                    class="js-skill-title u-push-left">@_skillsLocalizationService.GetLocalizedHtmlString(skill.Title)</span>
+                                <div class="secondary-content">
+                                    <form asp-controller="Skills" asp-action="DeleteSkill" method="post">
+                                        <input id="id" name="id" value="@skill.Id" type="hidden">
+                                        <button type="submit"
+                                            class="a-btn a-btn--small a-btn--danger--clear js-skill-confirm-remove">
+                                            @* <i class="fas fa-trash"></i> *@
+                                            @Localizer["Delete"]
+                                        </button>
+                                    </form>
+                                </div>
+                            </li>
+                        }
+
+                        <li>
+                            <form asp-controller="Skills" asp-action="AddSkill" method="post">
+                                <div class="container">
+                                    <div class="row">
+                                        <div class="input-field u-clear-inner-z col s12">
+                                            <input class="js-skill-name-input" id="name" name="name" type="text">
+                                            <label for="title">@Localizer["NewSkill"]</label>
+
+                                        </div>
+
+                                        <div class="col s12 m3 m-modal--btncontainer u-clear-inner-z">
+                                                <input id="categoryId" name="categoryId" type="hidden" value="@category.Id">
+                                                <button type="submit" class="a-btn a-btn--small secondary a-btn--icon js-skill-save">
+                                                    <i class="fas fa-plus"></i>
+                                                    @Localizer["Add"]
+                                                </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </li>
+
+                    </ul>
+                </li>
+            }
+        </ul>
+
+    </div>
+</article>

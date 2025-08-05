@@ -1,0 +1,49 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+﻿@model EditUserChildViewModel
+@{
+    /*REDACTED*/
+}
+
+<article class="o-article">
+
+    <header>
+        <h2 class="o-article__heading">@Localizer["EditChild"]</h2>
+    </header>
+
+    <form class="js-child-form" asp-controller="Users" asp-action="EditUserChild" method="post">
+
+        <div class="input-field">
+            <label asp-for="Child.Name">@Localizer["Name"]</label>
+            <input asp-for="Child.Name" autofocus />
+        </div>
+
+        <div class="input-field">
+            <input type="text" class="datepicker" asp-for="Child.Birthdate" />
+            <label asp-for="Child.Birthdate">@Localizer["BirthDate"]</label>
+        </div>
+
+        <partial name="_ValidationErrors" />
+
+        <div class="input-field">
+            <div class="m-modal--btncontainer">
+                <input type="hidden" name="Child.id" value="@Model.Child.Id">
+                <div class="input-field m-modal--deletebtn">
+                    <button class="a-btn js-confirm" role="button" asp-controller="Users" asp-action="DeleteChild" asp-route-id="@Model.Child.Id">
+                        @Localizer["Remove"]
+                    </button>
+                </div>
+
+                <div class="input-field col m3 m-modal--cancelbtn">
+                    <a asp-controller="Users" asp-action="Relatives" asp-route-name="@Model.User.UrlSegment">
+                        <div class="a-btn secondary right" type="button" role="button" href="">@Localizer["Cancel"]</div>
+                    </a>
+                </div>
+          
+                <div class="input-field m-modal--submitbtn">
+                    <button class="a-btn" role="button" type="submit">@Localizer["Save"]</button>
+                </div>
+            </div>
+        </div>
+
+    </form>
+</article>

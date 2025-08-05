@@ -1,0 +1,111 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+﻿@model ExportViewModel
+
+<article class="o-article">
+    <div class="container">
+        <header>
+            <div class="row">
+                <div class="col s12">
+                    <h2 class="o-article__heading">@Localizer["ExportInformation"]</h2>
+                </div>
+            </div>
+        </header>
+
+        <div class="row">
+            <div class="col s12 m6">
+                <div class="m-card card">
+                    <div class="m-card__header m-card__header--border">
+                        <h4 class="u-display-2 u-display-bold u-clear-y">
+                          @Localizer["PersonnelInformation"]
+                        </h4>
+                        <small>@Localizer["ExportSpecificPersonnelInformation"]</small>
+                    </div>
+                    <div class="m-card__content card-content">
+                        <form asp-controller="Export" asp-action="Export" method="post">
+                            <div class="input-field">
+                                <select asp-for="ExportColumn" asp-items="Html.GetEnumSelectList<ExportColumn>()"></select>
+                                <label>@Localizer["ValueToExport"]</label>
+                            </div>
+                            <div class="input-field m-modal--btncontainer">
+                                <button type="submit" class="a-btn a-btn--small">@Localizer["Export"]</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col s12 m6" policy-name="@PolicyNames.ManageUsers">
+                <div class="m-card card">
+                    <div class="m-card__header m-card__header--border">
+                        <h4 class="u-display-2 u-display-bold u-clear-y">
+                          @Localizer["EmployeesAndAverageWage"]
+                        </h4>
+                        <small>@Localizer["NumberOfEmployeesAndAverageWageAtSpecificDate"]</small>
+                    </div>
+                    <div class="m-card__content card-content">
+                        <form asp-controller="Export" asp-action="Wage" method="post">
+                            <div class="input-field">
+                                <input class="datepicker" type="text" name="date" />
+                                <label for="date">Datum</label>
+                            </div>
+                            <div class="input-field m-modal--btncontainer">
+                                <button type="submit" class="a-btn a-btn--small">@Localizer["Export"]</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col s12 m6">
+                <div class="m-card card">
+                    <div class="m-card__header m-card__header--border">
+                        <h4 class="u-display-2 u-display-bold u-clear-y">
+                            @Localizer["Lists"]
+                        </h4>
+                        <small>@Localizer["ExportLists"]</small>
+                    </div>
+                    <div class="m-card__content card-content">
+                        <form asp-controller="Export" asp-action="ExportList" method="post">
+                            <div class="input-field">
+                                <select class="js-exportlist-type" asp-for="ExportColumnList" >
+                                    <option value="0" data-type-container="js-type-container-employeelist">@ExportColumnList.AllEmployeesList</option>
+                                    <option value="1" data-type-container="js-type-container-christmaslist">@ExportColumnList.ChristmasGiftList</option>
+                                </select>
+                                <label>@Localizer["ValueToExport"]</label>
+                            </div>
+                            <div class="js-exportlist-telephone u-push-vertical">
+                                <label>
+                                    <input class="js-alternative-times-to-notification-checkbox" asp-for="ExportTelephoneNumber" type="checkbox" checked="@(Model.ExportTelephoneNumber ? "checked" : null)" />
+                                    <span>@Localizer["ExportTelephoneNumber"]</span>
+                                </label>
+                            </div>
+
+                            <div class="input-field m-modal--btncontainer">
+                                <button type="submit" class="a-btn a-btn--small">@Localizer["Export"]</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col s12 m6">
+                <div class="m-card card">
+                    <div class="m-card__header m-card__header--border">
+                        <h4 class="u-display-2 u-display-bold u-clear-y">
+                            @Localizer["Techpool"]
+                        </h4>
+                        <small>@Localizer["Export techpool"]</small>
+                    </div>
+                    <div class="m-card__content card-content">
+                        <form asp-controller="Export" asp-action="ExportTechPool" method="post">
+                            <div class="input-field m-modal--btncontainer">
+                                <button type="submit" class="a-btn a-btn--small">@Localizer["Export"]</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</article>

@@ -1,0 +1,30 @@
+// NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md
+.m-consultantprofile {
+    /*REDACTED*/
+}
+
+// Toggle all skills in resume - edit
+.toggleLabel [type='checkbox'] + span:not(.lever):before,
+[type='checkbox']:not(.filled-in) + span:not(.lever):after {
+    /*REDACTED*/
+}
+
+.toggleAllText {
+    /*REDACTED*/
+}
+
+.toggleText{
+    padding: 0 !important;
+
+    &:hover {
+        color: darken(#b4b4b4, 8) !important;
+    }
+}
+.character-counter.exceeded {
+  /*REDACTED*/
+}
+
+.aboutmetext-submit-button-disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}

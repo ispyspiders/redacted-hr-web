@@ -1,0 +1,47 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+﻿@model FollowupsViewModel
+
+<article class="o-article">
+    <div class="container">
+        <header>
+            <h2 class="o-article__heading">@Localizer["Followups"]</h2>
+
+            <div class="m-modal--btncontainer">
+                <a data-position="left" data-tooltip="Ny uppföljning" class="a-btn a-btn--icon a-btn--icon--main" asp-controller="Followup" asp-action="Edit">
+                    <i class="a-floating-btn__icon fas fa-plus" aria-hidden="true"></i>
+                    Ny uppföljning
+                </a>
+            </div>
+        </header>
+
+        <table class="responsive-table">
+            <thead>
+                <tr>
+                    <th>@Localizer["Question"]</th>
+                    <th>@Localizer["Reccurent"]</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var followup in Model.Followups)
+                {
+                    <tr>
+                        <td>
+                            @followup.Title
+                        </td>
+                        <td>@Html.DisplayFor(x => followup.Repeat)</td>
+                        <td class="right">
+                            <a class="a-btn a-btn--small" href="@Url.Action("Edit",  new { id = followup.Id })">
+                                @Localizer["Edit"]
+                            </a>
+                            <a class="a-btn secondary a-btn--small u-push-left" href="@Url.Action("Team",  new { followupId = followup.Id })">
+                                @Localizer["ManageYourTeam"]
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</article>

@@ -1,0 +1,106 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+﻿@model FollowupViewModel
+
+<div class="row js-alternatives">
+    @for (int i = 0; i < Model.Followup.Alternatives.Count(); i++)
+    {
+        <div class="col s12 m6 js-alternative">
+            <div class="m-card card">
+                <div class="m-card__content card-content">
+                    <div class="input-field">
+                        <label asp-for="Followup.Alternatives[i].Title" class="js-alternative-title-label">Alternativ @(i + 1)</label>
+                        <input asp-for="Followup.Alternatives[i].Title" type="text" class="inputAnswerAlternative" />
+                    </div>
+                    <div class="input-field">
+                        <select asp-for="Followup.Alternatives[i].ImageUrl">
+                            <option value="">@Localizer["None"]</option>
+                            <option value="REDACTED/images/emoji/dissapointed.png">😞</option>
+                            <option value="REDACTED/images/emoji/worried.png">😟</option>
+                            <option value="REDACTED/images/emoji/tired.png">😫</option>
+                            <option value="REDACTED/images/emoji/smile.png">😄</option>
+                            <option value="REDACTED/images/emoji/expressionless.png">😑</option>
+                        </select>
+                        <label>@Localizer["Icon"]</label>
+                    </div>
+                    <div>
+                        <label>
+                            <input class="js-alternative-times-to-notification-checkbox" type="checkbox" checked="@(Model.Followup.Alternatives[i].TimesToNotification > 0 ? "checked" : null)" />
+                            <span>@Localizer["SendNotificationToMangerIfThisAnswereIsSubmited"]</span>
+                        </label>
+                    </div>
+                    <div class="js-alternative-times-to-notification-wrap times-to-notification @(Model.Followup.Alternatives[i].TimesToNotification > 0 ? null : "hide")">
+                        <div class="input-field">
+                            <input asp-for="Followup.Alternatives[i].TimesToNotification" type="number" class="js-times-to-notification" />
+                            <label asp-for="Followup.Alternatives[i].TimesToNotification">@Localizer["AfterFollowingNumberOfTimesWithThisAnswer"]</label>
+                        </div>
+                        <div>
+                            <label>
+                                <input type="checkbox" class="js-alternative-days-to-comment-is-needed-checkbox" checked="@(Model.Followup.Alternatives[i].ManagerCommentIsNeededDaysToNotification > 0 ? "checked" : null)" />
+                                <span>@Localizer["UserManagerNeedsToCommentThisAnswere"]</span>
+                            </label>
+                        </div>
+                        <div class="input-field js-alternative-days-to-comment-is-needed-wrap @(Model.Followup.Alternatives[i].ManagerCommentIsNeededDaysToNotification > 0 ? null : "hide")">
+                            <input asp-for="Followup.Alternatives[i].ManagerCommentIsNeededDaysToNotification" type="number" class="js-days-to-notification" />
+                            <label asp-for="Followup.Alternatives[i].ManagerCommentIsNeededDaysToNotification">@Localizer["SendReminderAfterFollowingNumberOfDays"]</label>
+                        </div>
+                    </div>
+                    <div class="m-modal--btncontainer">
+                        <button type="button" class="a-btn a-btn--danger a-btn--small js-alternative-remove u-push-top">
+                            @Localizer["Delete"]</button>
+                        <input asp-for="Followup.Alternatives[i].Value" type="hidden" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="js-alternatives-hidden-template hide">
+    <div class="col s12 m6 js-alternative">
+        <div class="m-card card">
+            <div class="m-card__content card-content">
+                <div class="input-field">
+                    <input type="text" />
+                    <label class="js-alternative-title-label">Alternativ</label>
+                </div>
+                <div class="input-field js-select-wrapper">
+                    <select>
+                        <option value="">@Localizer["None"]</option>
+                        <option value="REDACTED/images/emoji/disappointed.png">😞</option>
+                        <option value="REDACTED/images/emoji/worried.png">😟</option>
+                        <option value="REDACTED/images/emoji/tired.png">😫</option>
+                        <option value="REDACTED/images/emoji/smile.png">😄</option>
+                        <option value="REDACTED/images/emoji/expressionless.png">😑</option>
+                    </select>
+                    <label class="js-select-label">@Localizer["Icon"]</label>
+                </div>
+                <div class="u-push-bottom">
+                    <label>
+                        <input class="js-alternative-times-to-notification-checkbox" type="checkbox" />
+                        <span>@Localizer["SendNotificationToMangerIfThisAnswereIsSubmited"]</span>
+                    </label>
+                </div>
+                <div class="js-alternative-times-to-notification-wrap hide">
+                    <div class="input-field">
+                        <input type="number" class="js-times-to-notification" />
+                        <label>@Localizer["AfterFollowingNumberOfTimesWithThisAnswere"]</label>
+                    </div>
+                    <div>
+                        <label>
+                            <input type="checkbox" class="js-alternative-days-to-comment-is-needed-checkbox" />
+                            <span>@Localizer["UserManagerNeedsToCommentThisAnswere"]</span>
+                        </label>
+                    </div>
+                    <div class="input-field js-alternative-days-to-comment-is-needed-wrap d-none">
+                        <input type="number" class="js-days-to-notification" />
+                        <label>@Localizer["IfManagerHasNotCommentedAReminderWillBeSentAfterFollowingNumberOfDays"].</label>
+                    </div>
+                </div>
+                <div class="input-field">
+                    <button type="button" class="a-btn a-btn--danger a-btn--small js-alternative-remove">@Localizer["Delete"] <i class="fas fa-trash"></i></button>
+                    <input name="" type="hidden" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

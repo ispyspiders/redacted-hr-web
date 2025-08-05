@@ -1,0 +1,31 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+﻿@model SkillDetailsViewModel
+
+<article class="o-article">
+    <div class="container">
+        <header>
+            <h2 class="o-article__heading">@Localizer["Kompetens"]</h2>
+            <h4 class="">@Localizer[Model.Skill.Title] - @Localizer[Model.Category.Title]</h4>
+        </header>
+        <div class="m-card card">
+            <div class="m-card__content card-content">
+                <h4 class="m-card__heading u-display-1 u-clear-y u-display-bold"><i class="fas fa-info-circle"></i> @Localizer["Rating"]</h4>
+                <ul>
+                    <li>1. @Localizer["NoneLimitedKnowledgeOfSubject"]</li>
+                    <li>2. @Localizer["NeedAssistanceForAssignments"]</li>
+                    <li>3. @Localizer["CanTakeAssignmentsIndependently"]</li>
+                    <li>4. @Localizer["VeryGoodKnowledgeOfSubject"]</li>
+                    <li>5. @Localizer["LeadingInTheField"]</li>
+                </ul>
+            </div>
+        </div>
+        <p class="u-border-bottom"></p>
+
+        <ul class="m-collection m-collection--border">
+            @foreach (var skill in Model.Skills)
+            {
+                /*REDACTED*/
+            }
+        </ul>
+    </div>
+</article>

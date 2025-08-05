@@ -1,0 +1,138 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+@using REDACTED.Hr.ViewModels
+@model ConsultantResumeViewModel
+@inject IUserService UserService
+@inject ISessionService SessionService
+@inject ISkillService SkillService
+
+
+@{ 
+    /*REDACTED*/
+}
+
+<article class="@(Model.SaveToSession ? "u-push-horizontally" : "") o-article">
+    <div hidden="@(Model.SaveToSession ? false : true)"  class="input-field m-table-content--previewbtn right">
+        <a class="waves-effect waves-light a-btn" asp-controller="Users" asp-action="ResetSession"
+           asp-route-name="@Model.User.UrlSegment">
+            @Localizer["ResetToOriginData"]
+        </a>
+    </div>
+    <table class="highlight m-consultantprofile">
+        <tbody class="m-table-content">
+        <thead class="consultant-profile-original-info">
+            <tr>
+                <th><h4>@Localizer["ConsultantProfileOriginal"]</h4>
+                <span> @Localizer["ConsultantProfileHelpText"]</span>
+                </th>
+            </tr>
+        </thead>
+        <tr>
+            <td class="u-truncate-cell">
+                <ul class="collapsible z-depth-0 m-consultantprofile__collapsible" id="collpasible-a">
+                    <li>
+                        <div class="collapsible-header m-consultantprofile__collapsible--header">
+                            <div class="m-table-content ">
+                                <span class="d-none d-sm-inline">@Localizer["FormerAssignments"]</span><i class="fas fa-angle-down"></i>
+                            </div>
+                        </div>
+                        <div class="collapsible-body">
+                            <div>@await Html.PartialAsync("_Assignments", Model)</div>
+                        </div>
+                    </li>
+                </ul>
+            </td>
+        </tr>
+        <tr>
+            <td class="u-truncate-cell">
+                <ul class="collapsible z-depth-0 m-consultantprofile__collapsible" id="collpasible-q">
+                    <li>
+                        <div class="collapsible-header m-consultantprofile__collapsible--header">
+                            <div class="m-table-content">
+                                <span class="d-none d-sm-inline">@Localizer["Skills"]</span><i class="fas fa-angle-down"></i>
+                            </div>
+                        </div>
+                        <div class="collapsible-body">
+                            <div>@await Html.PartialAsync("_Qualifications", Model)</div>
+                        </div>
+                    </li>
+                </ul>
+            </td>
+        </tr>
+        <tr>
+            <td class="u-truncate-cell">
+                <ul class="collapsible z-depth-0 m-consultantprofile__collapsible" id="collpasible-e">
+                    <li>
+                        <div class="collapsible-header m-consultantprofile__collapsible--header">
+                            <div class="m-table-content">
+                                <span class="d-none d-sm-inline">@Localizer["Education"]</span><i class="fas fa-angle-down"></i>
+                            </div>
+                        </div>
+                        <div class="collapsible-body">
+                            <div>@await Html.PartialAsync("_Educations", Model)</div>
+                        </div>
+                    </li>
+                </ul>
+            </td>
+        </tr>
+        <tr>
+            <td class="u-truncate-cell">
+                <ul class="collapsible z-depth-0 m-consultantprofile__collapsible" id="collpasible-l">
+                    <li>
+                        <div class="collapsible-header m-consultantprofile__collapsible--header">
+                            <div class="m-table-content">
+                                <span class="d-none d-sm-inline">@Localizer["Languages"]</span><i class="fas fa-angle-down"></i>
+                            </div>
+                        </div>
+                        <div class="collapsible-body">
+                            <div>@await Html.PartialAsync("_Languages", Model)</div>
+                        </div>
+                    </li>
+                </ul>
+            </td>
+        </tr>
+        <tr>
+            <td class="u-truncate-cell">
+                <ul class="collapsible z-depth-0 m-consultantprofile__collapsible" id="collpasible-f">
+                    <li>
+                        <div class="collapsible-header m-consultantprofile__collapsible--header setFocusOnInputFreeText">
+                            <div class="m-table-content">
+                                <span class="d-none d-sm-inline">@Localizer["FreeText"]</span><i class="fas fa-angle-down"></i>
+                            </div>
+                        </div>
+                        <div class="collapsible-body">
+                            <div>@await Html.PartialAsync("_FreeTextForm", Model.FreeText)</div>
+                        </div>
+                    </li>
+                </ul>
+            </td>
+        </tr>
+        <tr>
+            <td class="u-truncate-cell">
+                <ul class="collapsible z-depth-0 m-consultantprofile__collapsible" id="collpasible-f">
+                    <li>
+                        <div class="collapsible-header m-consultantprofile__collapsible--header setFocusOnInputText">
+                            <div class="m-table-content">
+                                <span class="d-none d-sm-inline">@Localizer["WorkTitle"]</span><i class="fas fa-angle-down"></i>
+                            </div>
+                        </div>
+                        <div class="collapsible-body">
+                            <div>@await Html.PartialAsync("_ResumeTitleForm", Model.ResumeTitle)</div>
+                        </div>
+                    </li>
+                </ul>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div hidden="@Model.SaveToSession" class="input-field m-table-content--previewbtn">
+        <a class="waves-effect waves-light a-btn m-table-content--previewbtn" asp-controller="Users" asp-action="ConsultantResume"
+           asp-route-name="@Model.User.UrlSegment">
+            @Localizer["PreView"]
+        </a>
+    </div>
+    <div hidden id="qualification-error-container"
+         @(TempData["QualificationError"] != null ? "data-has-error=true" : "")>
+    </div>
+    
+</article>

@@ -1,0 +1,41 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+﻿@model AddUserChildViewModel
+@{
+    /*REDACTED*/
+}
+
+<article class="o-article">
+
+    <header>
+        <h2 class="o-article__heading">@Localizer["AddChild"]</h2>
+    </header>
+
+    <form class="js-add-child-form" asp-controller="Users" asp-action="AddUserChild" method="post">
+
+        <div class="input-field">
+            <input type="text" name="childName" autofocus />
+            <label for="childName">@Localizer["Name"]</label>
+        </div>
+
+        <div class="input-field">
+            <input type="text" name="childBirthDate" class="datepicker" />
+            <label for="childBirthdate">@Localizer["BirthDate"]</label>
+        </div>
+
+        <partial name="_ValidationErrors" />
+
+        <input type="hidden" name="userName" value="@Model.User.UrlSegment" />
+
+        <div class="m-modal--btncontainer">
+            <div class="input-field col m9 m-modal--cancelbtn">
+                <a asp-controller="Users" asp-action="Relatives" asp-route-name="@Model.User.UrlSegment">
+                    <button class="a-btn secondary right" type="button" role="button"
+                        href="">@Localizer["Cancel"]</button>
+                </a>
+            </div>
+            <div class="input-field m-modal--submitbtn">
+                <button class="a-btn" role="button" type="submit">@Localizer["Save"]</button>
+            </div>
+        </div>
+    </form>
+</article>

@@ -1,0 +1,58 @@
+// NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md
+/// <reference path="../main.scss" />
+
+.m-user-nav {
+    box-shadow: none;
+
+    @media #{$large-and-up} {
+        /*REDACTED*/
+    }
+
+    &__header {
+        background-color: $color-blue;
+
+        a {
+            /*REDACTED*/
+        }
+
+        .active & {
+            border-bottom: none;
+            background-color: $color-blue !important;
+
+            a {
+                /*REDACTED*/
+            }
+        }
+    }
+
+    &__trigger {
+        /*REDACTED*/
+    }
+
+    &__body {
+        /*REDACTED*/
+    }
+
+    &__item {
+        display: block;
+        padding: 1rem 2rem;
+        transition: 0.25s;
+        color: $space-black;
+
+        &:hover {
+            background-color: #ADE3EC;
+        }
+
+        &.active {
+            background-color: #ADE3EC;
+        }
+
+        .fas {
+            /*REDACTED*/
+        }
+
+        &__icondownload {
+            /*REDACTED*/
+        }
+    }
+}

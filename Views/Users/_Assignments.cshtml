@@ -1,0 +1,98 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+@using REDACTED.Hr.ViewModels
+@model ConsultantResumeViewModel
+@inject IUserService UserService
+
+
+
+<article class="o-article">
+    <div class="m-assignment-header">
+        <h4 class="u-display-2 u-display-bold u-clear-y">
+            @Localizer["FormerAssignments"]
+        </h4>
+        @if (Model.SaveToSession)
+        {
+            <div class="a-btn--add setFocusOnInput">
+                <a class="a-btn secondary a-btn--icon modal-trigger" href="#modalA">
+                    <i class="fas fa-plus"></i> @Localizer["AddAssignment"]
+                </a>
+            </div> 
+        }
+        else
+        {
+            <div class="a-btn--add setFocusOnInput" policy-name="@PolicyNames.EditConsultantProfile" policy-user="@Model.User.UrlSegment">
+                <a class="a-btn secondary a-btn--icon  modal-trigger" href="#modalA">
+                    <i class="fas fa-plus"></i> @Localizer["AddAssignment"]
+                </a>
+            </div>
+        }
+
+
+    </div>
+    <div>
+        <ul id="assignment_Ul" class="m-collection collection js-draggable-container" data-page="assignments">
+            @foreach (var assignmentViewModel in Model.Assignments)
+            {
+        <li class="m-card card dropzone" hidden id="@assignmentViewModel.Assignment.Id" draggable="true" data-page="assignments">
+            <div></div>
+            <div class="card-content m-card--assignment">
+                <div class="bars"><i class="fas fa-bars"></i></div>
+                <div class="m-card--assignment__assignmentcontainer">
+                    <div>
+                        @if (assignmentViewModel.Assignment.YearTo != null)
+                        {
+                            /*REDACTED*/
+                        }
+                        else{
+                            /*REDACTED*/
+                        }
+                    </div>
+                    <div>
+                        <span class="m-card--assignment__title">@assignmentViewModel.Assignment.Title</span>
+                    </div>
+                    <div>
+                        <span class="m-card--assignment__client">@assignmentViewModel.Assignment.Client</span>
+                    </div>
+                    <div>
+                        <span class="m-card--assignment__description">@assignmentViewModel.Assignment.Description.WithHtmlLineBreaks()</span>
+                    </div>
+
+                    <div class="m-card--assignment__icon-container">
+                        <div class="switch m-card--assignment__icon">
+                            <label class="m-card--assignment__lever">
+                                <span>@Localizer["ShowInCV"]</span>
+                                <input type="checkbox" checked class="js-exportable" name="checkbox">
+                                <span class="lever m-card--assignment__lever"></span>
+                            </label>
+                        </div>
+                            <a class="a-btn a-btn--small dropdown-trigger" data-target="@("dropdownAssignment"+assignmentViewModel.Assignment.Id)">
+                            <span>@Localizer["Actions"]</span>
+                            <i class="fas fa-solid fa-caret-down"></i>                        
+                            </a>
+                    </div>
+                </div>
+                
+            </div>
+        </li>
+}
+        </ul>
+    </div>
+</article>
+
+<!-- Modal Structure -->
+<div id="modalA" class="modal">
+    <div class="modal-content">
+        <div>@await Html.PartialAsync("_AssignmentForm", new AssignmentViewModel() { SaveToSession = Model.SaveToSession })</div>
+    </div>
+</div>
+
+<!-- Modal Structure -->
+<div id="modaleditA" class="modal">
+    <div class="modal-content" id="editassignment">
+    </div>
+</div>
+
+@foreach (var assignmentViewModel in Model.Assignments)
+{<!-- Dropdown Structure -->
+                    /*REDACTED*/
+}

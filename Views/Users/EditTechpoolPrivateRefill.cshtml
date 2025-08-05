@@ -1,0 +1,88 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+﻿@model TechpoolPrivateRefillsViewModel
+@{
+    Layout = "_LayoutUser";
+}
+
+<article class="o-article">
+    <header>
+        <h2 class="o-article__heading">@Localizer["EditUsersTechpool"]</h2>
+    </header>
+
+    <div class="m-card card">
+        <div class="m-card__content card-content">
+            <h4 class="u-display-bold u-display-2">@Localizer["EditTechpool"]</h4>
+            <form asp-controller="Users" asp-action="AddTechpoolRefill" method="post">
+
+                <div class="input-field">
+                    <label for="Value">@Localizer["Value"]</label>
+                    <input name="Value" type="number" required />
+                </div>
+
+                <div class="input-field">
+                    <label for="ValidFrom">@Localizer["ValidFrom"]</label>
+                    <input class="datepicker" type="text" name="ValidFrom" required />
+                </div>
+
+                <input asp-for="User.ObjectId" />
+
+                <div class="m-card--btncontainer">
+                    <button class="a-btn" type="submit">@Localizer["Save"]</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <div class="m-card card">
+        <div class="m-card__content card-content">
+            <h4 class="u-display-bold u-display-2">@Localizer["History"]</h4>
+
+            <table class="responsive-table highlight">
+                <thead>
+                    <tr>
+                        <th>@Localizer["Value"]</th>
+                        <th>@Localizer["ValidFrom"]</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var refill in Model.TechpoolRefills)
+                    {
+                        <tr>
+                            <td>@refill.Value</td>
+                            <td>@refill.ValidFrom.ToString("MMMM dd, yyyy")</td>
+                            <td class="right-align">
+                                @* Modal-trigger *@
+                                <a class="a-btn a-btn--danger--clear a-btn--small modal-trigger"
+                                    href="#deleteModal-@refill.Id">@Localizer["Delete"]</a>
+
+                                @* Delete-modal *@
+                                <div id="deleteModal-@refill.Id" class="m-modal modal" role="dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">@Localizer["Delete"]</h4>
+                                        </div>
+                                        <div class="modal-body left">
+                                            <p>@Localizer["DoYouReallyWannaDeletePost"]?</p>
+                                        </div>
+                                        <div class="modal-footer m-modal--btncontainer">
+                                            <div class="m-modal--cancelbtn">
+                                                <button type="button" class="a-btn modal-close" data-dismiss="modal">
+                                                    @Localizer["Cancel"]
+                                                </button>
+                                            </div>
+                                            <a asp-controller="Users" asp-action="DeleteTechpoolRefill"
+                                                asp-route-id="@refill.Id" class="a-btn a-btn--danger">@Localizer["Delete"]
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</article>

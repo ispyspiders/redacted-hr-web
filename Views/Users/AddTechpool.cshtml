@@ -1,0 +1,113 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+﻿@model ManageUserTechpoolViewModel
+@{
+    /*REDACTED*/
+}
+
+<article class="o-article">
+
+    @if (Model.CanEdit)
+    {
+        <header>
+            <h2 class="o-article__heading">@if(Model.IsEditMode) {
+            @Localizer["EditPurchase"]
+        }
+        else
+        {
+                @Localizer["AddPurchase"]
+        }
+ </h2>
+    </header>
+
+    <partial name="_ValidationErrors" />
+
+    <div class="">
+        <div class="m-card__content card-content">
+
+            <form class="js-add-techpool-form" asp-controller="Users" asp-action="AddTechpool"
+                asp-route-years="@Model.YearsFromNow" method="post">
+
+                <input type="hidden" form="Id" name="Id" value="@( Model.IsEditMode ? Model.EditTechpool.Id : 0 )" />
+
+                <div class="input-field">
+                    <input type="text" asp-for="@Model.EditTechpool.Techname" />
+                    <label asp-for="@Model.EditTechpool.Techname">@Localizer["NameOnObject"]</label>
+                </div>
+
+                <div class="input-field">
+                    <input asp-for="@Model.EditTechpool.PurchaseDate" class="datepicker" type="text" />
+                    <label asp-for="@Model.EditTechpool.PurchaseDate">@Localizer["PurchaseDate"]</label>
+                </div>
+
+                <div class="input-field">
+                    <input asp-for="@Model.EditTechpool.Price" step="0.01" type="number" />
+                    <label asp-for="@Model.EditTechpool.Price">@Localizer["Price"]</label>
+                </div>
+
+                <div class="input-field">
+                    <select asp-for="@Model.EditTechpool.SplitInYears">
+                        @{
+                            if (Model.IsEditMode && Model.EditTechpool.SplitInYears == 1)
+                            {
+                                <option value=1 selected>@Localizer["NoDivision"]</option>
+                            }
+                            else
+                            {
+                                <option value=1>@Localizer["NoDivision"]</option>
+                            }
+                            if (Model.IsEditMode && Model.EditTechpool.SplitInYears == 2)
+                            {
+                                <option value=2 selected>2 @Localizer["years"]</option>
+                            }
+                            else
+                            {
+                                <option value=2>2 @Localizer["years"]</option>
+                            }
+                            if (Model.IsEditMode && Model.EditTechpool.SplitInYears == 3)
+                            {
+                                <option value=3 selected>3 @Localizer["years"]</option>
+                            }
+                            else
+                            {
+                                <option value=3>3 @Localizer["years"]</option>
+                            }
+                        }
+                    </select>
+                    <label asp-for="@Model.EditTechpool.SplitInYears">@Localizer["DividedInNumberOfYears"]</label>
+                </div>
+                <div class="m-modal--btncontainer">
+
+                    @if (Model.IsEditMode)
+                    {
+                        <div class="input-field m-modal--deletebtn ">
+                            <button class=" a-btn js-confirm" role="button" asp-controller="Users"
+                                asp-action="DeleteTechpool" asp-route-id="@Model.EditTechpool.Id"
+                                asp-route-years="@Model.YearsFromNow">@Localizer["Remove"]
+                            </button>
+                        </div>
+                    }
+
+                    <div class="input-field col m3 m-modal--cancelbtn">
+                        <a asp-controller="Users" asp-action="Techpool" asp-route-name="@Model.User.UrlSegment">
+                            <button class="waves-effect waves-light a-btn right" type="button" role="button"
+                                href="">@Localizer["Cancel"]</button>
+                        </a>
+                    </div>
+
+
+                    <div class="input-field m-modal--submitbtn">
+                        <button role="button" type="submit" class="a-btn">@if(Model.IsEditMode) {
+                            @Localizer["Save"]
+                                                }else
+                        {
+
+                                @Localizer["Add"]
+                            }
+ </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+        }
+</article>

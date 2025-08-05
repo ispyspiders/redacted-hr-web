@@ -1,0 +1,63 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+@model QualificationViewModel
+
+<article class="o-article">
+    <form asp-controller="Users" asp-action="SaveQualification" method="post">
+        <div class="row">
+            <div class="col m12">
+                <label for="title">@Localizer["Title"]</label>
+                <div class="input-field  m-modal--input">
+                    <textarea type="text" name="title"
+                        class="materialize-textarea @(TempData["QualificationError"] != null ? "invalid" : "")">@Model.Qualification?.Title</textarea>
+                    @if (TempData["QualificationError"] != null)
+                    {
+                        /*REDACTED*/
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col s12 m6 u-push-bottom">
+                <label for="skillLevelTitle">@Localizer["SkillLevel"]</label>
+                <div class="u-push-top">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        /*REDACTED*/
+                    }
+                </div>
+            </div>
+            <div class="col m6 s12">
+                <div class="input-field m-modal--input">
+                    <input name="yearsExperience" id="yearsExperience" type="text" class="validate"
+                        value="@(Model.Qualification?.YearsOfExperience ?? null)">
+                    <label for="yearsExperience" class="active">@Localizer["YearsOfExperience"]</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col m12">
+                <label>
+                    <input asp-for="@Model.Qualification.IsIndustryExperience" type="checkbox" name="isIndustryExperience"
+                        id="isIndustryExperience" class="filled-in">
+                    <span>
+                        @Localizer["IsIndustryExperience"]
+                    </span>
+                </label>
+            </div>
+        </div>
+
+        <div class="m-modal--btncontainer">
+            <div class="input-field col m9 m-modal--cancelbtn">
+                <button class="waves-effect waves-light a-btn right modal-close" type="button" role="button">
+                    @Localizer["Cancel"]
+                </button>
+            </div>
+            <div class="input-field col m3 m-modal--submitbtn">
+                <button class="waves-effect waves-light a-btn" role="button" type="submit">@Localizer["Save"]</button>
+            </div>
+            <input type="hidden" name="id" value="@Model.Qualification?.Id">
+            <input type="hidden" name="saveToSession" value="@Model.SaveToSession.ToString()">
+        </div>
+    </form>
+</article>

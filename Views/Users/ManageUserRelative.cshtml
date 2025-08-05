@@ -1,0 +1,98 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+﻿@model ManageUserRelativeViewModel
+@{
+    /*REDACTED*/
+}
+
+<article class="o-article">
+
+    <header>
+        <h2 class="o-article__heading">@if(Model.Editing) {
+            @Localizer["EditRelative"]
+                        }
+                        else
+            {
+
+                @Localizer["AddRelative"]
+            }
+        </h2>
+    </header>
+
+    <form class="js-relative-form" asp-controller="Users" asp-action="ManageUserRelative" method="post">
+
+        <div class="input-field">
+            <label class="active">@Localizer["Name"]</label>
+            <input type="text" name="fullname" class="form-control" value="@Model.Relative.Name" autofocus />
+        </div>
+
+        <div class="input-field">
+            <label class="active">@Localizer["Phone"]</label>
+            <input type="text" name="phone" class="form-control" value="@Model.Relative.Phone" />
+        </div>
+
+        <div class="input-field">
+            <label class="active">@Localizer["Relation"]</label>
+            <input type="text" name="relation" class="form-control" value="@Model.Relative.Relation" />
+        </div>
+
+        <div class="input-field">
+            <label class="active">@Localizer["StreetAdress"]</label>
+            <input type="text" name="streetaddress" class="form-control" value="@Model.Relative.StreetAddress" />
+        </div>
+
+        <div class="input-field">
+            <label class="active">@Localizer["PostalCode"]</label>
+            <input type="text" name="postalcode" class="form-control" value="@Model.Relative.PostalCode" />
+        </div>
+
+        <div class="input-field">
+            <label class="active">@Localizer["City"]</label>
+            <input type="text" name="city" class="form-control" value="@Model.Relative.City" />
+        </div>
+
+        <div class="input-field">
+            <label class="active">@Localizer["Email"]</label>
+            <input type="text" name="email" class="form-control" value="@Model.Relative.Email" />
+        </div>
+
+        <div class="input-field">
+            <div class="input-field">
+                <textarea name="comment" class="materialize-textarea">@Model.Relative.Comment</textarea>
+                <label class="active" for="comment">@Localizer["Comment"]</label>
+            </div>
+        </div>
+
+        <div class="input-field">
+            <h5 class="u-display-1">@Localizer["InCaseOfEmergencyContact"]</h5>
+
+            <div class="switch">
+                <label>
+                    <input type="checkbox" name="ice" value="true" checked="@Model.Relative.Ice">
+                    <span class="lever"></span>
+                </label>
+            </div>
+            <br>
+        </div>
+
+        <partial name="_ValidationErrors" />
+        <div class="m-modal--btncontainer">
+            @if (Model.Editing)
+            {
+                <div class="input-field m-modal--deletebtn">
+                    <button class="a-btn js-confirm" role="button" asp-controller="Users"
+                        asp-action="DeleteRelative" asp-route-id="@Model.Relative.Id">@Localizer["Remove"]</button>
+                </div>
+            }
+
+            <div class="input-field col m3 m-modal--cancelbtn">
+                <a asp-controller="Users" asp-action="Relatives" asp-route-name="@Model.User.UrlSegment">
+                    <button class="a-btn right" type="button" role="button" href="">@Localizer["Cancel"]</button>
+                </a>
+            </div>
+            <div class="input-field m-modal--submitbtn">
+                <button class="a-btn" role="button" type="submit">@Localizer["Save"]</button>
+            </div>
+        </div>
+    </form>
+
+</article>

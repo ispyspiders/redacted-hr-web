@@ -1,0 +1,91 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+﻿@model UserDetailsViewModel
+
+@if (Model.User != null)
+{
+    <div class="m-profile-bar clearfix hide-on-med-and-up js-profile-container">
+        <div class="m-profile-bar__collapsed-content">
+            <a class="m-profile-bar__avatar" asp-controller="Users" asp-action="Details" >
+                @if(!string.IsNullOrEmpty(Model.ProfilePhotoUrl))
+                {
+                    /*REDACTED*/
+                }
+                else
+                {
+                    <div class="m-profile-bar__photo-initials a-initials a-initials--light a-initials--sm">
+                        <span>@Model.User.Initials</span>
+                    </div>
+                }
+            </a>
+            <div class="m-profile-bar__content">
+                <span class="m-profile-bar__name">
+                    @Model.User.FullName
+                </span>
+                <span class="m-profile-bar__title">
+                    @Model.User.Title
+                    @if (!string.IsNullOrEmpty(@Model.User.OfficeLocation))
+                    {
+                        /*REDACTED*/
+                    }
+                </span>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.User.PhoneWork)) {
+                /*REDACTED*/
+            } else{
+                <div class="m-profile-bar__placeholder"></div>
+            }
+            <a href="mailto:@Model.User.Email" class="m-profile-bar__button m-profile-bar__button-email btn-floating btn-flat"><i class="fas fa-envelope"></i></a>
+
+        </div>
+        <div class="m-profile-bar__collabsible">
+
+            <div class="m-profile-bar__collabsible-content js-collapsable-content">
+                <span class="m-profile-bar__name">
+                    @Model.User.FullName
+                </span>
+                <span class="m-profile-bar__title">
+                    @Model.User.Title
+                    @if (!string.IsNullOrEmpty(Model.User.OfficeLocation))
+                    {
+                        /*REDACTED*/
+                    }
+                </span>
+
+                <div class="m-profile-bar__body u-push-top">
+                    <ul>
+                        @if (!string.IsNullOrEmpty(Model.User.PhoneWork))
+                        {
+                            <li>
+                                @* <i class="fas fa-mobile-alt circle icon"></i> *@
+                                <span class="title">@Localizer["TelefonArbete"]</span>
+                                <p>@Model.User.PhoneWork</p>
+                            </li>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.User.PhoneHome))
+                        {
+                            <li>
+                                @* <i class="fas fa-mobile-alt circle icon"></i> *@
+                                <span class="title">@Localizer["PhoneHome"]</span>
+                                <p>@Model.User.PhoneHome</p>
+                            </li>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.User.StreetAddress))
+                        {
+                            <li>
+                                @* <i class="fas fa-map-marker-alt circle icon"></i> *@
+                                <span class="title">@Localizer["Address"]</span>
+                                <p>
+                                    @Model.User.StreetAddress<br>
+                                    @Model.User.PostalCode @Model.User.City
+                                </p>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+
+            <a href="#" class="m-profile-bar__collabsible-trigger js-profile-toggle"></a>
+        </div>
+    </div>
+}

@@ -1,0 +1,71 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+﻿@model FollowupTeamViewModel
+
+<article class="o-article">
+    <div class="container">
+        <header>
+            <h2 class="o-article__heading">@Localizer["ManageYourTeam"]</h2>
+        </header>
+
+        @foreach (var followupUser in Model.UsersAndFollowupAnswers)
+        {
+            var userFollowupAnswers = followupUser.FollowupAnswers.OrderBy(x => x.Sent);
+            <div class="m-card card">
+                <div class="m-card__content card-content">
+                    <h3 class="u-display-2 u-display-bold">@followupUser.User.FullName</h3>
+                    <table class="responsive-table highlight">
+                        <thead>
+                            <tr>
+                                <th>@Localizer["Sent"]</th>
+                                <th>@Localizer["Answered"]</th>
+                                <th>@Localizer["Answere"]</th>
+                                <th>@Localizer["ManagingSent"]</th>
+                                <th>@Localizer["Comment"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var userFollowupAnswer in userFollowupAnswers)
+                            {
+                                <tr>
+                                    <td>@userFollowupAnswer.Sent.ToShortDateString()</td>
+                                    <td>@userFollowupAnswer.Answered?.ToShortDateString()</td>
+                                    <td>@(userFollowupAnswer.Answered.HasValue ?
+                                                                    userFollowupAnswer.Followup.Alternatives.First(x => x.Value ==
+                                                                userFollowupAnswer.Value).Title : null)</td>
+                            <td>@(userFollowupAnswer.ManagerCommentNeededNotificationSent.HasValue ?
+                                                                    userFollowupAnswer.ManagerCommentNeededNotificationSent.Value.ToShortDateString() :
+                                                                null)</td>
+                            <td class="js-followup-comment-answer-wrap">
+                                @if (userFollowupAnswer.ManagerCommentNeededNotificationSent.HasValue &&
+                                                                string.IsNullOrEmpty(userFollowupAnswer.ManagerComment))
+                                        {
+                                            <form asp-controller="Followup" asp-action="CommentFollowupAnswer" method="post"
+                                                class="m-table-content--followupform">
+                                                <div class="u-push-vertically">
+                                                    <textarea name="comment" id="followup-comment@(userFollowupAnswer.Id)"
+                                            placeholder="@Localizer["WriteCommentHere"]"></textarea>
+                                                </div>
+                                                <div class="u-push-bottom m-modal--btncontainer">
+                                                    <input name="followupAnswerId" type="hidden" value="@(userFollowupAnswer.Id)" />
+                                                    <button class="a-btn a-btn--small" type="button">
+                                                        @Localizer["SaveAndClose"]
+                                                    </button>
+                                                </div>
+                                            </form>
+                                        }
+                                        else if (!string.IsNullOrEmpty(userFollowupAnswer.ManagerComment))
+                                        {
+                                            @((userFollowupAnswer.ManagerCommented.HasValue ?
+                                                                            userFollowupAnswer.ManagerCommented.Value.ToShortDateString() + ": " : string.Empty) +
+                                                                            userFollowupAnswer.ManagerComment)
+                                                                }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+    </div>
+</article>

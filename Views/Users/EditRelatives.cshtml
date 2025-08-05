@@ -1,0 +1,64 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+﻿@model UserRelativesViewModel
+@{
+    /*REDACTED*/
+}
+
+<article class="o-article">
+
+    <div class="m-card card">
+        <div class="m-card__content card-content">
+            <form class="js-edit-relative-form" asp-controller="Users" asp-action="EditRelatives" method="post">
+
+                <h4 class="u-display-bold u-display-2">@Localizer["AddRelative"]</h4>
+
+                <div class="input-field">
+                    <label>@Localizer["Name"]</label>
+                    <input type="text" name="fullname" autofocus/>
+                </div>
+
+                <div class="input-field">
+                    <label>@Localizer["Phone"]</label>
+                    <input type="text" name="phone" />
+                </div>
+
+                <div class="input-field">
+                    <label>@Localizer["StreetAddress"]</label>
+                    <input type="text" name="streetaddress" />
+                </div>
+
+                <div class="input-field">
+                    <label>@Localizer["PostalCode"]</label>
+                    <input type="text" name="postalcode" />
+                </div>
+
+                <div class="input-field">
+                    <label>@Localizer["City"]</label>
+                    <input type="text" name="city" />
+                </div>
+
+                <div class="input-field">
+                    <label>@Localizer["Email"]</label>
+                    <input type="text" name="email" />
+                </div>
+
+                <div class="input-field">
+                    <label>@Localizer["Comment"]</label>
+                    <textarea name="comment"></textarea>
+                </div>
+
+                <div class="m-modal--btncontainer">
+                    <div class="input-field col m9 m-modal--cancelbtn">
+                        <a asp-controller="Users" asp-action="Relatives" asp-route-name="@Model.User.UrlSegment">
+                            <button class="a-btn right" type="button" role="button" href="">@Localizer["Cancel"]</button>
+                        </a>
+                    </div>
+                    <div class="input-field m-modal--submitbtn">
+                        <button class="a-btn" type="submit">@Localizer["Save"]</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</article>

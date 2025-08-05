@@ -1,0 +1,116 @@
+// NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md
+.m-modal {
+    @media (max-width: 600px) {
+        &--input {
+            /*REDACTED*/
+        }
+
+        &--submitbtn {
+            display: flex;
+
+            .a-btn {
+                /*REDACTED*/
+            }
+        }
+
+        &--cancelbtn {
+            display: flex;
+            margin-left: auto;
+
+            .a-btn {
+                background-color: $smoke;
+                color: $space-black !important;
+                font-size: 0.75rem;
+                padding: 0.5rem 1rem;
+                margin-left: auto;
+            }
+        }
+
+        &--btnclear {
+            /*REDACTED*/
+        }
+
+        &--deletebtn {
+            display: flex;
+
+            .a-btn {
+                background-color: $error-color !important;
+                font-size: 0.75rem;
+                padding: 0.5rem 1rem;
+            }
+        }
+    }
+
+    &--deletebtn {
+        .a-btn {
+            background-color: $error-color !important;
+
+            &:hover {
+                background-color: lighten($error-color, 10) !important;
+            }
+        }
+
+    }
+
+    &--submitbtn {
+        .a-btn {
+            // background-color: #408f7b;
+            background-color: $space-black;
+            margin-top: 0px;
+
+            &:hover {
+                background-color: lighten($space-black, 14) !important;
+            }
+        }
+    }
+
+    &--cancelbtn {
+        .a-btn {
+            background-color: $smoke;
+            color: $space-black !important;
+
+            &:hover {
+                background-color: darken($smoke, 4) !important;
+            }
+        }
+    }
+
+    &--btnclear {
+        display: flex;
+        align-items: flex-end;
+
+        .a-btn {
+            background-color: transparent;
+            color: #b2b2b2 !important;
+            font-size: 14px !important;
+
+            padding: 0.1rem 0.1rem;
+
+            &:hover {
+                color: darken(#b4b4b4, 8) !important;
+            }
+        }
+    }
+
+    &--btncontainer {
+        display: flex;
+        align-items: center;
+        justify-content: end;
+        gap: 12px;
+    }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+
+        .modal-close {
+            background-color: transparent;
+            border: none;
+            font-size: 30px;
+            &:hover{
+                color: $secondary-color;
+            }
+        }
+    }
+}

@@ -1,0 +1,29 @@
+// NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md
+/// <reference path="../main.scss" />
+
+.a-badge,
+.badge {
+    @extend .badge;
+
+    background-color: $color-blue-light !important;
+    border-radius: $border-radius * 2 !important;
+    min-width: 2rem !important;
+    font-size: .7rem !important;
+
+    &--green {
+        /*REDACTED*/
+    }
+
+    &--orange {
+        background-color: $redacted-yellow !important;
+    }
+
+    &--red {
+        /*REDACTED*/
+    }
+
+    &.low-value{
+        background-color: lighten($light-grey,40) !important;
+    }
+}
+

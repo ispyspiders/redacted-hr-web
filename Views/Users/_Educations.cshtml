@@ -1,0 +1,97 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+@using REDACTED.Hr.ViewModels
+@model ConsultantResumeViewModel
+@inject IUserService UserService
+
+
+
+<article class="o-article">
+    <div class="m-assignment-header">
+        <h4 class="u-display-2 u-display-bold u-clear-y">
+            @Localizer["Education"]
+        </h4>
+
+        @if (Model.SaveToSession)
+        {
+            <div class="a-btn--add setFocusOnInput">
+                <a class="a-btn secondary a-btn--icon modal-trigger" href="#modalE">
+                    <i class="fas fa-plus"></i>@Localizer["AddEducation"]
+                </a>
+            </div> 
+        }
+        else
+        {
+            <div class="a-btn--add setFocusOnInput" policy-name="@PolicyNames.EditConsultantProfile" policy-user="@Model.User.UrlSegment">
+                <a class="a-btn secondary a-btn--icon modal-trigger" href="#modalE">
+                    <i class="fas fa-plus"></i> @Localizer["AddEducation"]
+                </a>
+            </div>
+        }
+    </div>
+    <div>
+        <ul id="education_Ul" class="m-collection collection js-draggable-container" data-page="educations">
+            @foreach (var educationViewModel in Model.Educations)
+            {
+                <li class="m-card card dropzone" hidden id="@educationViewModel.Education.Id" draggable="true" data-page="educations">
+                    <div class="card-content m-card--assignment">
+                        <div class="bars"><i class="fas fa-bars"></i></div>
+                        <div class="m-card--assignment__assignmentcontainer">
+                            <div>
+                                @if(educationViewModel.Education.YearTo != null)
+                                {
+                                    <span class="m-card--assignment__year">@($"{educationViewModel.Education.YearFrom}-{educationViewModel.Education.YearTo}")</span>
+                                }
+                                else
+                                {
+                                    <span class="m-card--assignment__year">@educationViewModel.Education.YearFrom</span>                                    
+                                }
+
+                            </div>
+                            <div>
+                                <span class="m-card--assignment__title">@educationViewModel.Education.Title</span>
+                            </div>
+                            <div>
+                                <span class="m-card--assignment__client">@educationViewModel.Education.Institution</span>
+                            </div>
+                            <div>
+                                <span class="m-card--assignment__description">@educationViewModel.Education.Description</span>
+                            </div>
+
+                            <div class="m-card--assignment__icon-container">
+                                <div class="switch m-card--assignment__icon">
+                                    <label class="m-card--assignment__lever">
+                                        <span>@Localizer["ShowInCV"]</span>
+                                        <input checked type="checkbox" class="js-exportable" name="checkbox">
+                                            <span class="lever m-card--assignment__lever"></span>
+                                    </label>
+                                </div>
+                                <a class="a-btn a-btn--small dropdown-trigger" data-target="@("dropdownEducation"+educationViewModel.Education.Id)">
+                                    <span>@Localizer["Actions"]</span>
+                                    <i class="fas fa-caret-down fa-solid"></i>
+                                </a>
+                            </div>
+                        </div>
+         
+                    </div>
+                </li>
+            }
+        </ul>
+    </div>
+</article>
+
+<!-- Modal Structure -->
+<div id="modalE" class="modal">
+    <div class="modal-content">
+        <div>@await Html.PartialAsync("_EducationForm", new EducationViewModel() { SaveToSession = Model.SaveToSession })</div>
+    </div>
+</div>
+
+<!-- Modal Structure -->
+<div id="modaleditE" class="modal">
+    <div class="modal-content" id="editeducation"></div>
+</div>
+
+@foreach (var educationViewModel in Model.Educations)
+{<!-- Dropdown Structure -->
+                    /*REDACTED*/
+}

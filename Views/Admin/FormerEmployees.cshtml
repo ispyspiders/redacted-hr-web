@@ -1,0 +1,35 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+@model FormerEmployeesViewModel
+
+<article class="o-article">
+    <div class="container">
+    <div class="row">
+    <div class="col s12 m6">
+    <h3 class="o-article__heading">@Localizer["FormerEmployees"]</h3>
+    <div class="m-former-empoyees">
+        
+        <ul class="collapsible z-depth-0">
+            @foreach (var formerEmployeeViewModel in Model.FormerEmployees)
+            {   
+                <li>
+                    <div class="collapsible-header">
+                            <span class="m-card--assignment__title">@formerEmployeeViewModel.FormerEmployee.FirstName @formerEmployeeViewModel.FormerEmployee.LastName</span>
+                            @if(!formerEmployeeViewModel.FormerEmployee.ContactInfoDeleted == true)
+                            {
+                                /*REDACTED*/
+                            }
+                        
+                    </div>
+                    @if(!formerEmployeeViewModel.FormerEmployee.ContactInfoDeleted)
+                    {
+                        /*REDACTED*/
+                    }
+                    
+                </li> 
+            }   
+        </ul>
+    </div>
+    </div>
+    </div>
+    </div>
+</article>

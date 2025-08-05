@@ -1,0 +1,214 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+﻿@model FollowupViewModel
+@inject IUserService UserService
+
+<article class="o-article">
+
+    <div class="container">
+
+        <header>
+            <h2 class="o-article__heading">@Localizer["FollowUps"]</h2>
+        </header>
+
+        <partial name="_ValidationErrors" />
+
+        <form asp-controller="Followup" asp-action="AddFollowup" method="post" class="js-followup"
+            id="js-followup-form">
+            <div class="row">
+                <div class="col s12 m8">
+                    <input asp-for="Followup.Id" type="hidden" />
+                    <h4 class="u-display-2 u-display-bold u-push-bottom">
+                        @Localizer["NewFollowUpQuestion"]
+                    </h4>
+                    <div class="input-field">
+                        <input asp-for="Followup.Title" type="text" name="followupTitle" class="followupTitle" />
+                        <label asp-for="Followup.Title">@Localizer["Question"]</label>
+                    </div>
+
+                    <div class="input-field">
+                        <input asp-for="Followup.DaysToReminder" type="number" name="followupNumber"
+                            class="followupNumber" />
+                        <label
+                            asp-for="Followup.DaysToReminder">@Localizer["AfterHowManyDaysShouldUserGetRiminderToAnswer"]?</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row js-alternatives-wrap">
+                <div class="col s12">
+                    <h4 class="u-display-1 u-display-bold">
+                        @Localizer["AddAnswereAlternative"] <span
+                            class="u-display-normal u-display-small u-push-left">@Localizer["Minimun2AndMax11Alternatives"]</span>
+                    </h4>
+
+                    <partial name="_FollowupAlternatives" />
+
+                    <!-- alerts -->
+                    <div class="js-max-number-of-answers a-alert a-alert--danger hide" role="alert">
+                        <span>@Localizer["MaximunNumberOfAnsweresIs11"]</span>
+                    </div>
+
+                    <div class="js-min-number-of-answers a-alert a-alert--danger hide" role="alert">
+                        <span>@Localizer["MinimunNumberOfAnsweresIs2"]</span>
+                    </div>
+                    <!-- /end alerts -->
+
+                    <div class="u-push-vertically">
+                        <button type="button" data-target="addAlternativeModal"
+                            class="a-btn modal-trigger js-alternative-add">@Localizer["AddAlternative"]</button>
+                    </div>
+                </div>
+            </div>
+            <br>
+            <div class="row u-push-vertically">
+                <div class="col s12 m8">
+                    <h4 class="u-display-1 u-display-bold">@Localizer["SelectUserToSentTo"]</h4>
+                    <div class="m-collection m-collection--border collection u-display-clearfix js-followup-send-users">
+                        @foreach (var user in Model.Users)
+                        {
+                            <div
+                                class="m-collection__item collection-item avatar avatar--followup @(string.IsNullOrEmpty(user.WorkplaceId) ? " u-display-muted--alt" : null) @(Model.Followup.FollowupUsers.FirstOrDefault(x => x.UserId == user.Id) != null ? "active" : null)">
+                                @if (UserService.GetProfilePhotoUrl(user.ObjectId) != null)
+                                {
+                                    <img class="circle" width="60" height="60"
+                                        src="@UserService.GetProfilePhotoUrl(user.ObjectId)" alt="Foto - @user.FullName">
+                                }
+                                else
+                                {
+                                    /*REDACTED*/
+                                }
+                                <div>
+
+                                <span class="u-display-bold">@user.FullName</span><br>
+                                <small>@(string.IsNullOrEmpty(user.WorkplaceId) ? "(Användaren saknar Workplace id.)" :
+                                                                    null)</small>
+                            @if (!string.IsNullOrEmpty(user.WorkplaceId))
+                                {
+                                    <p>
+                                        <label>
+                                            <input value="@user.Id" name="userIds" type="checkbox" class=""
+                                                @(Model.Followup.FollowupUsers.FirstOrDefault(x => x.UserId == user.Id) != null ?
+                                                                                        "checked" : null) />
+                                    <span>@Localizer["Send"]</span>
+                                </label>
+                            </p>
+                                                        }
+                                </div>
+
+                                @* <div class="secondary-content">
+                                    <i class="fas fa-envelope"></i>
+                                </div> *@
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <br>
+
+            <div class="row">
+                <div class="col s12 m8">
+                    <h3 class="u-display-1 u-display-bold">@Localizer["Repeat"]</h3>
+                </div>
+                <div class="col s12 m8">
+                    <div class="input-field">
+                        <select class="form-control js-followup-repeat" asp-for="Followup.Repeat"
+                            asp-items="Html.GetEnumSelectList<Repeat>()"></select>
+                        <label asp-for="Followup.Repeat">@Localizer["Interval"]</label>
+                    </div>
+
+                    @* Weekly input *@
+                    <div
+                        class="js-followup-repeat-select js-followup-repeat-select-@((int)Repeat.Weekly) @(Model.Followup.Repeat == Repeat.Weekly ? null : "hide")">
+                        <p>
+                            <label>@Localizer["RepeatOnTheeseWeekDays"]</label>
+                        </p>
+                        <div>
+                            <label>
+                                <input asp-for="Followup.RepeatDayOfWeek[0]" type="checkbox" />
+                                <span>@Localizer["Monday"]</span>
+                            </label>
+                        </div>
+                        <div>
+                            <label>
+                                <input asp-for="Followup.RepeatDayOfWeek[1]" type="checkbox" />
+                                <span>@Localizer["Tuesday"]</span>
+                            </label>
+                        </div>
+                        <div>
+                            <label>
+                                <input asp-for="Followup.RepeatDayOfWeek[2]" type="checkbox" />
+                                <span>@Localizer["Wednesday"]</span>
+                            </label>
+                        </div>
+                        <div>
+                            <label>
+                                <input asp-for="Followup.RepeatDayOfWeek[3]" type="checkbox" />
+                                <span>@Localizer["Thursday"]</span>
+                            </label>
+                        </div>
+                        <div>
+                            <label>
+                                <input asp-for="Followup.RepeatDayOfWeek[4]" type="checkbox" />
+                                <span>@Localizer["Friday"]</span>
+                            </label>
+                        </div>
+                        <div>
+                            <label>
+                                <input asp-for="Followup.RepeatDayOfWeek[5]" type="checkbox" />
+                                <span>@Localizer["Saturday"]</span>
+                            </label>
+                        </div>
+                        <div>
+                            <label>
+                                <input asp-for="Followup.RepeatDayOfWeek[6]" type="checkbox" />
+                                <span>@Localizer["Sunday"]</span>
+                            </label>
+                        </div>
+                    </div>
+                    <br>
+
+                    @* Monthly input *@
+                    <div
+                        class="js-followup-repeat-select js-followup-repeat-select-@((int)Repeat.Monthly) @(Model.Followup.Repeat == Repeat.Monthly ? null : "hide")">
+                        <div class="input-field">
+                            <input asp-for="Followup.RepeatDayOfMonth" type="number" />
+                            <label>@Localizer["RepeatThisDayOfTheMonth"]</label>
+                        </div>
+                    </div>
+
+                    @* Time input for daily, weekly and monthly *@
+                    <div class="js-followup-repeat-select js-followup-repeat-select-@((int)Repeat.Daily) js-followup-repeat-select-@((int)Repeat.Monthly) js-followup-repeat-select-@((int)Repeat.Weekly)  form-group @(Model.Followup.Repeat == Repeat.Never ? "hide" : null)">
+                        <p><label>@Localizer["ReaptAtThisTime"]</label></p>
+                        <div class="row">
+                            <div class="col s6">
+                                <div class="input-field">
+                                    <input asp-for="Followup.RepeatTimeHour" type="number" min="0" max="23" />
+                                    <label asp-for="Followup.RepeatTimeHour">@Localizer["Hour"]</label>
+                                </div>
+                            </div>
+                            <div class="col s6">
+                                <div class="input-field">
+                                    <input asp-for="Followup.RepeatTimeMinute" type="number" min="0" max="59" />
+                                    <label asp-for="Followup.RepeatTimeMinute">@Localizer["Minute"]</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        <div class="row">
+            <div class="u-push-vertically col s12 m8 m-modal--btncontainer">
+                <a href="@Url.Action("Index")" class="a-btn secondary u-push-right">
+                    @Localizer["Cancel"]
+                </a>
+                <button type="submit" class="a-btn">@Localizer["Save"]</button>
+            </div>
+        </div>
+
+        </form>
+
+    </div>
+
+</article>

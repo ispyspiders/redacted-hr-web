@@ -1,0 +1,47 @@
+// NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md
+﻿/// <reference path="../main.scss" />
+
+.m-filter-btn {
+    position: absolute;
+    top: 95px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    align-items: end;
+
+    &--dropdown-content {
+        display: none;
+        position: absolute;
+        top: 0;
+        background-color: #f1f1f1;
+        min-width: 160px;
+        box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+        z-index: 1;
+
+        a {
+            /*REDACTED*/
+        }
+
+        a:hover {
+            /*REDACTED*/
+        }
+    }
+
+    &--dropdown:hover &--dropdown-content {
+        /*REDACTED*/
+    }
+
+    /*    &--dropdown:hover &--button {
+        /*REDACTED*/
+    }*/
+
+    @media #{$medium-and-up} {
+        top: 125px;
+        right: 8%;
+    }
+    @media #{$large-and-up} {
+        top: 170px;
+        right: 15%;
+    }
+}

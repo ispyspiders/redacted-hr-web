@@ -1,0 +1,134 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+@model DashBoardViewModel
+
+<article class="o-article">
+<div class="container">
+	<header>
+		<h1 class="o-article__heading">@Localizer["REDACTED"]</h1>
+	</header>
+
+	<section class="o-section o-section--padded">
+        <!-- promo stats cards -->
+        <div class="m-promo-row">
+
+            <div class="m-promo-row__item m-card m-card--sm m-card--flat m-card--black card">
+                <a class="u-display-block u-hover-flash u-hover-move" asp-controller="Users" asp-action="Index">
+                    <div class="m-card__header">
+                        <h5 class="title white-text truncate">@Localizer["NumberOfEmployees"]</h5>
+                    </div>
+                    <div class="m-card__content card-content">
+                        <span class="m-card__meta-heading white-text">@Model.UserCount</span>
+                        <small class="u-display-muted white-text">@Localizer["TodayThe"] @DateTime.Now.ToString("d MMMM yyyy")</small>
+                    </div>
+                </a>
+            </div>
+            <div class="m-promo-row__item m-card m-card--sm m-card--flat m-card--blue card">
+                <div class="m-card__header">
+                    <h5 class="title white-text truncate">@Localizer["CPREducated"]</h5>
+                </div>
+                <div class="m-card__content card-content white-text">
+                    <span class="m-card__meta-heading">@Model.CprPercentage%</span>
+                    <small class="u-display-muted">@Localizer["HasConductedCPRTraining"]</small>
+                </div>
+            </div>
+            <div class="m-promo-row__item m-card m-card--sm m-card--flat m-card--yellow card">
+                <div class="m-card__header">
+                    <h5 class="title truncate">@Localizer["HealthChecks"]</h5>
+                </div>
+                <div class="m-card__content card-content">
+                    <span class="m-card__meta-heading">@Model.HealthCheckPercentage%</span>
+                    <small class="u-display-muted">@Localizer["HasConductedAHealthCheck"]</small>
+                </div>
+            </div>
+            <div class="m-promo-row__item m-card m-card--sm m-card--flat m-card--red card">
+                <div class="m-card__header">
+                    <h5 class="title truncate">@Localizer["MiddleAge"]</h5>
+                </div>
+                <div class="m-card__content card-content">
+                    <span class="m-card__meta-heading">@Model.AverageAge.ToString("0.0") @Localizer["year"]</span>
+                    <small class="u-display-muted">@Localizer["IsTheCurrentMiddleAgeAtREDACTED"]</small>
+                </div>
+            </div>
+        </div>
+	</section>
+
+	<section>
+
+		<div class="row">
+
+			<div class="col s12 m6 l4">
+				<div class="m-card m-card--md card">
+					<div class="m-card__header m-card__header--border">
+						<h4 class="u-display-2 u-display-bold u-clear-y">
+                            <i class="fas fa-star"></i> @Localizer["HighSkills"]
+                        </h4>
+					</div>
+					<div class="m-card__content card-content">
+						<ul class="m-collection m-collection--border collection">
+							@foreach (var skill in Model.TopSkills)
+							{
+								<li class="m-collection__item collection-item">
+                                    <a href="@skill.Url">
+                                        @Localizer[skill.Title]
+                                        <span class="a-badge new" data-badge-caption="">@skill.Value</span>
+                                    </a>
+								</li>
+							}
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<div class="col s12 m6 l4">
+                <div class="m-card m-card--md card">
+                    <div class="m-card__header m-card__header--border">
+                        <h4 class="u-display-2 u-display-bold u-clear-y">
+                            <i class="fas fa-star-half-alt"></i> @Localizer["LowSkills"]
+                        </h4>
+                    </div>
+                    <div class="m-card__content card-content">
+                        <ul class="m-collection m-collection--border collection">
+                            @foreach (var skill in Model.BottomSkills)
+                            {
+                                /*REDACTED*/
+                            }
+                        </ul>
+                    </div>
+                </div>
+			</div>
+		</div>
+	</section>
+
+	<section>
+        <div class="row">
+            <div class="col s12">
+                <div class="m-card card">
+                    <div class="m-card__header m-card__header--border">
+                        <h4 class="u-display-2 u-display-bold u-clear-y">
+                            @Localizer["Employees"]
+                        </h4>
+                    </div>
+                    <div class="m-card-content card-content">
+                        <table class="highlight">
+                            <thead>
+                                <tr>
+                                    <th>@Localizer["Name"]</th>
+                                    <th>@Localizer["Email"]</th>
+                                    <th class="hide-on-med-and-down">@Localizer["Title"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var user in Model.Users)
+                                {
+                                    /*REDACTED*/
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+	</section>
+</div>
+</article>
+

@@ -1,0 +1,158 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+﻿@using Microsoft.AspNetCore.Authorization
+@inject IAuthorizationService AuthorizationService
+@model UserDetailsViewModel
+
+@{
+    /*REDACTED*/
+}
+
+<section class="m-section">
+    <div class="m-promo-row @(Model.LastAppraisalDate == null || Model.User.Manager == null ? "m-promo-row--alt" : null)">
+        <div class="m-promo-row__item-lg m-card m-card--sm m-card--flat m-card--black card" policy-name="@PolicyNames.ShowTechpool" policy-user="@Model.User.UrlSegment">
+            <a class="u-display-block u-hover-flash u-hover-move" asp-controller="Users" asp-action="Techpool" asp-route-years="0"
+                asp-route-name="@Model.User.UrlSegment">
+                <div class="m-card__header">
+                    <h5 class="title white-text truncate">@Localizer["TechPool"]</h5>
+                </div>
+                <div class="m-card__content card-content">
+                    <span class="m-card__meta-heading truncate">@Model.TechPoolLeft.ToString("0.00") @Localizer["SEK"]</span>
+                    <small class="u-display-muted">@Model.TechPoolDaysLeft @Localizer["DaysLeft"]</small>
+                </div>
+            </a>
+        </div>
+        @if (Model.LastAppraisalDate != null)
+        {
+            <div class="m-promo-row__item-lg m-card m-card--sm m-card--flat m-card--yellow card" policy-name="@PolicyNames.ShowAppraisals" policy-user="@Model.User.UrlSegment">
+                <a class="u-display-block u-hover-flash u-hover-move" asp-controller="Users" asp-action="Appraisals" asp-route-name="@Model.User.UrlSegment">
+                    <div class="m-card__header">
+                        <h5 class="title white-text truncate">@Localizer["Appraisal"]</h5>
+                    </div>
+                    <div class="m-card__content card-content white-text">
+                        <span class="m-card__meta-heading m-card__meta-heading--small truncate">@Model.LastAppraisalDate.Value.ToString("d MMM yyyy")</span>
+                        <small class="u-display-muted">@Localizer["WasTheLastAppraisal"]</small>
+                    </div>
+                </a>
+            </div>
+        }
+        @if (Model.User.Manager != null)
+        {
+            <div class="m-promo-row__item-lg m-card m-card--sm m-card--flat m-card--blue card">
+                <a class="u-display-block u-hover-flash u-hover-move" asp-controller="Users" asp-action="Details"
+                    asp-route-name="@Model.User.Manager.UrlSegment">
+                    <div class="m-card__header">
+                        <h5 class="title white-text truncate">@Localizer["ClosestManager"]</h5>
+                    </div>
+                    <div class="m-card__content card-content white-text">
+                        <span class="m-card__meta-heading truncate">@Model.User.Manager.FullName</span>
+                        <small class="u-display-muted">@Localizer["IsTheClosestManager"]</small>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+</section>
+
+@if (Model.Skills != null && Model.Skills.Any())
+{
+    <section class="m-section">
+        <header class="m-section__header">
+            <h4 class="m-section__heading">
+                @Localizer["Skills"]
+                <a class="m-section__heading-action" asp-controller="Users" asp-action="Skills" asp-route-name="@Model.User.UrlSegment">@Localizer["ViewAll"]</a>
+            </h4>
+        </header>
+
+        <!-- Top 10 competences -->
+        <div class="m-tags">
+            @foreach (var skill in Model.Skills)
+            {
+            <a class="m-tags__item @(skill.Value < 3 ? "m-tags__item--yellow" : null)" href="@skill.Url">
+                <span class="">@Localizer[skill.Title]</span>
+            </a>
+            }
+        </div>
+    </section>
+}
+
+@if (Model.IceRelatives != null && Model.IceRelatives.Count > 0)
+{
+    <section class="m-section">
+        <h4 class="m-section__heading">@Localizer["InCaseOfEmergency"]</h4>
+        <div class="row">
+        @foreach (var relative in Model.IceRelatives)
+        {
+            <div class="col s12 m6">
+                <div class="m-card m-card--xs card">
+                    <div class="m-card__content card-content">
+                        <div class="a-ice">
+                            <div class="row">
+                                <div class="col s12">
+                                    <h5 class="a-ice__heading">@relative.Name</h5>
+                                    @if (!string.IsNullOrEmpty(relative.Relation))
+                                    {
+                                        /*REDACTED*/
+                                    }
+                                </div>
+                                <div class="col s12 u-push-top">
+                                    @if (!string.IsNullOrEmpty(relative.Phone))
+                                    {
+                                        /*REDACTED*/
+                                    }
+                                    @if (!string.IsNullOrEmpty(relative.Email))
+                                    {
+                                        /*REDACTED*/
+                                    }
+                                    @if (!string.IsNullOrEmpty(relative.StreetAddress))
+                                    {
+                                        /*REDACTED*/
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        </div>
+    </section>
+}
+<section class="m-section">
+    <h4 class="m-section__heading">@Localizer["OtherInformation"]</h4>
+
+    <div class="row">
+        @if (Model.User.ClothingSize != null)
+        {
+            /*REDACTED*/
+        }
+        @if (!string.IsNullOrEmpty(Model.User.SpecialDiet))
+        {
+            /*REDACTED*/
+        }
+        @if (Model.User.HealthCheck.HasValue)
+        {
+            /*REDACTED*/
+        }
+        @if (Model.User.Cpr.HasValue)
+        {
+            /*REDACTED*/
+        }
+        @if (!string.IsNullOrEmpty(Model.User.Allergies))
+        {
+            /*REDACTED*/
+        }
+        @if (!string.IsNullOrEmpty(Model.User.OfficeLocation))
+        {
+            /*REDACTED*/
+        }
+    </div>
+</section>
+
+@if (Model.CanEdit)
+{
+    <div class="">
+        <a data-position="left" data-tooltip="@Localizer["EditProfile"]" class="a-btn a-btn--small secondary" asp-controller="Users" asp-action="EditDetails">
+            @Localizer["EditProfile"]
+        </a>
+    </div>
+}

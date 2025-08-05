@@ -1,0 +1,81 @@
+// NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md
+/// <reference path="../main.scss" />
+
+.m-search {
+    color: $smoke;
+    position: relative;
+
+    @media #{$large-and-up} {
+        /*REDACTED*/
+    }
+
+    &:after {
+        content: '\f002';
+        font-family: 'Font Awesome 5 Free', FontAwesome;
+        position: absolute;
+        right: 10px;
+        top: 0;
+        font-weight: 900;
+        font-size: 1.25rem;
+        pointer-events: none;
+
+        @media #{$medium-and-up} {
+            color: $smoke;
+            opacity: 0.75;
+        }
+    }
+
+    input::-webkit-search-decoration,
+    input::-webkit-search-cancel-button {
+        /*REDACTED*/
+    }
+
+    input::placeholder {
+        /*REDACTED*/
+    }
+
+    input:-moz-placeholder {
+        /*REDACTED*/
+    }
+
+    input::-webkit-input-placeholder {
+        /*REDACTED*/
+    }
+
+    input[type='search'] {
+        margin-bottom: 0;
+        opacity: 0.75;
+        border-bottom-width: 0 !important;
+        outline: none;
+        -webkit-appearance: textfield;
+        -webkit-box-sizing: content-box;
+        font-family: inherit;
+        font-size: 100%;
+        width: 25px;
+        padding-left: 10px;
+        color: transparent;
+        cursor: pointer;
+        transition: all 0.5s;
+        box-shadow: none !important;
+
+        &:hover {
+            /*REDACTED*/
+        }
+
+        &:focus {
+            opacity: 1;
+            border-bottom-width: 0;
+            border-bottom-color: $smoke;
+            width: 175px;
+            padding-right: 32px;
+            color: $white;
+            background-color: lighten($light-grey, 10);
+            cursor: auto;
+            box-shadow: none !important;
+
+            @media #{$medium-and-up} {
+                /*REDACTED*/
+            }
+        }
+    }
+}

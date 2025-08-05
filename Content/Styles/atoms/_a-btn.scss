@@ -1,0 +1,118 @@
+// NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md
+﻿/// <reference path="../main.scss" />
+
+.a-btn {
+    border-radius: 4px;
+    font-size: 1rem;
+    padding: 1rem 3rem;
+    text-decoration: none;
+    font-weight: 500;
+    line-height: 1;
+    transition: all 150ms ease-in-out;
+    cursor: pointer;
+    background-color: $space-black;
+    color: $white;
+    box-shadow: none;
+    border: none;
+    text-transform: none;
+
+    &:hover {
+        background-color: lighten($space-black, 10);
+    }
+
+    &--small {
+        /*REDACTED*/
+    }
+
+    &--icon {
+        padding: 0.5rem 1rem 0.5rem 0.5rem;
+        display: flex;
+        align-items: center;
+        width: fit-content;
+
+        &--main {
+            padding: 1rem 1.5rem 1rem 1rem;
+
+            .fas {
+                margin-right: 1rem;
+            }
+        }
+
+        .fas {
+            /*REDACTED*/
+        }
+    }
+
+    .fas {
+        margin-left: 0.5rem;
+    }
+
+    &.secondary {
+        /*REDACTED*/
+    }
+
+    &--danger {
+        background-color: $color-red-dark;
+
+        &:hover {
+            /*REDACTED*/
+        }
+
+        &--clear {
+            background-color: transparent;
+            color: $color-red-dark;
+
+            &:hover {
+                text-decoration: underline;
+                background-color: transparent;
+            }
+        }
+    }
+
+    &--info {
+        /*REDACTED*/
+    }
+
+    &--muted {
+        background-color: $aluminum;
+
+        &:hover {
+            /*REDACTED*/
+        }
+    }
+
+    &--add {
+        display: flex;
+        margin-left: auto;
+        align-items: center;
+
+        .btn-floating {
+            /*REDACTED*/
+        }
+
+        .btn-small {
+            /*REDACTED*/
+        }
+
+        .btn-small i {
+            /*REDACTED*/
+        }
+
+        &__text {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+            padding-left: 10px;
+            font-size: 12px;
+            margin-right: 10px;
+
+            @media (max-width: 600px) {
+                /*REDACTED*/
+            }
+        }
+    }
+
+    &--hide {
+        /*REDACTED*/
+    }
+}

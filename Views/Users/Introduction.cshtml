@@ -1,0 +1,34 @@
+@* NOTICE - Incomplete code excerpt for academic reference only. See DISCLAIMER.md *@
+﻿@model UserIntroductionViewModel
+@{
+	/*REDACTED*/
+}
+
+<article class="o-article">
+	<header>
+        <h2 class="o-article__heading">@Localizer["Introduction"]</h2>
+	</header>
+	<div class="m-card card">
+		<div class="m-card__content card-content">
+            <h4 class="u-display-bold u-display-2 u-clear-y">@Model.User.FullName</h4>
+            <h4 class="u-display-1 u-display-bold">@Localizer["ConfidentialityAgreementSigned"]:</h4>
+            @(Model.User.ConfidentialityAgreementSigned.HasValue ? Model.User.ConfidentialityAgreementSigned.Value.ToShortDateString() : @Localizer["Unsigned"])
+
+            <h4 class="u-display-1 u-display-bold">
+			    @Localizer["AcknowledgedPersonnelHandbook"]:
+            </h4>
+            
+            @(Model.User.EmployeeManualSeen.HasValue ? @Model.User.EmployeeManualSeen.Value.ToShortDateString() : @Localizer["NotAcknowledged"])
+            
+		</div>
+	</div>
+       	@if (Model.CanEdit)
+		{
+            <div class="">
+                <a data-position="left" data-tooltip="Redigera" class="a-btn a-btn--small secondary" asp-controller="Users" asp-action="EditIntroduction">
+                     @Localizer["Edit"]
+                </a>
+            </div>
+		}
+</article>
+
